@@ -63,4 +63,4 @@ def test_all_mock_rake_numbers_are_valid_and_unique():
         for v in json.loads(path.read_text())["stock"]:
             assert parse_vehicle_number(v["vehicle_no"]).valid, v
             numbers.append(v["vehicle_no"])
-    assert len(numbers) == len(set(numbers)) == 23 + 59
+    assert len(numbers) == len(set(numbers)) == 23 + 59 + 149  # LHB, BOXNHL, 600-axle
