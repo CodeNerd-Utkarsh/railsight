@@ -83,3 +83,67 @@ class TrainPassDetailOut(TrainPassOut):
     vehicles_inspected: int
     severity_counts: dict[str, int]  # "0".."4" → vehicles
     vehicles: list[VehicleInTrainOut]
+
+
+class ImageOut(BaseModel):
+    id: UUID
+    camera_id: str
+    view: str
+    bogie: int | None
+    axle: int | None
+    file_name: str
+    upload_status: str
+    quality_ok: bool | None
+    failure_reason: str | None
+    url: str | None  # presigned GET; None when the upload never verified
+
+
+class ReviewOut(ORM):
+    id: UUID
+    reviewer_id: UUID
+    verdict: str
+    new_severity: int | None
+    remarks: str | None
+    created_at: datetime
+
+
+class FindingOut(ORM):
+    id: UUID
+    image_id: UUID | None
+    component: str
+    defect_type: str
+    geometry: dict
+    measurement: dict | None
+    confidence: float | None
+    ai_severity: int
+    final_severity: int | None
+    severity: int  # effective: human decision if any, else AI
+    description_en: str | None
+    description_hi: str | None
+    model_version: str
+    source: Literal["ai", "human"]
+    reviews: list[ReviewOut]
+
+
+class VehicleNeighbourOut(BaseModel):
+    id: UUID
+    position: int
+    severity: int
+
+
+class VehiclePassDetailOut(BaseModel):
+    vehicle: VehicleInTrainOut
+    train_pass_id: UUID
+    train_no: str | None
+    train_external_ref: str
+    site_id: str
+    station_code: str
+    captured_at: datetime
+    model_version: str | None
+    inspected_at: datetime | None
+    id_sources: dict
+    data_origin: DataOrigin
+    images: list[ImageOut]
+    findings: list[FindingOut]
+    previous: VehicleNeighbourOut | None
+    next: VehicleNeighbourOut | None

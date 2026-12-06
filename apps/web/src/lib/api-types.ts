@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vehicle-passes/{vehicle_pass_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Vehicle Pass */
+        get: operations["get_vehicle_pass_api_v1_vehicle_passes__vehicle_pass_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/zones": {
         parameters: {
             query?: never;
@@ -162,6 +179,49 @@ export interface components {
              */
             train_pass_id: string;
         };
+        /** FindingOut */
+        FindingOut: {
+            /** Ai Severity */
+            ai_severity: number;
+            /** Component */
+            component: string;
+            /** Confidence */
+            confidence: number | null;
+            /** Defect Type */
+            defect_type: string;
+            /** Description En */
+            description_en: string | null;
+            /** Description Hi */
+            description_hi: string | null;
+            /** Final Severity */
+            final_severity: number | null;
+            /** Geometry */
+            geometry: {
+                [key: string]: unknown;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Image Id */
+            image_id: string | null;
+            /** Measurement */
+            measurement: {
+                [key: string]: unknown;
+            } | null;
+            /** Model Version */
+            model_version: string;
+            /** Reviews */
+            reviews: components["schemas"]["ReviewOut"][];
+            /** Severity */
+            severity: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "ai" | "human";
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -176,6 +236,32 @@ export interface components {
              * @enum {string}
              */
             status: "ok" | "degraded";
+        };
+        /** ImageOut */
+        ImageOut: {
+            /** Axle */
+            axle: number | null;
+            /** Bogie */
+            bogie: number | null;
+            /** Camera Id */
+            camera_id: string;
+            /** Failure Reason */
+            failure_reason: string | null;
+            /** File Name */
+            file_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Quality Ok */
+            quality_ok: boolean | null;
+            /** Upload Status */
+            upload_status: string;
+            /** Url */
+            url: string | null;
+            /** View */
+            view: string;
         };
         /** MvisSiteOut */
         MvisSiteOut: {
@@ -217,6 +303,30 @@ export interface components {
             train_pass_id: string;
             /** Uploads */
             uploads: components["schemas"]["UploadSlotOut"][];
+        };
+        /** ReviewOut */
+        ReviewOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** New Severity */
+            new_severity: number | null;
+            /** Remarks */
+            remarks: string | null;
+            /**
+             * Reviewer Id
+             * Format: uuid
+             */
+            reviewer_id: string;
+            /** Verdict */
+            verdict: string;
         };
         /** SystemInfo */
         SystemInfo: {
@@ -387,6 +497,59 @@ export interface components {
             type_code: string | null;
             /** Vehicle No */
             vehicle_no: string | null;
+        };
+        /** VehicleNeighbourOut */
+        VehicleNeighbourOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Position */
+            position: number;
+            /** Severity */
+            severity: number;
+        };
+        /** VehiclePassDetailOut */
+        VehiclePassDetailOut: {
+            /**
+             * Captured At
+             * Format: date-time
+             */
+            captured_at: string;
+            /**
+             * Data Origin
+             * @enum {string}
+             */
+            data_origin: "mock" | "live";
+            /** Findings */
+            findings: components["schemas"]["FindingOut"][];
+            /** Id Sources */
+            id_sources: {
+                [key: string]: unknown;
+            };
+            /** Images */
+            images: components["schemas"]["ImageOut"][];
+            /** Inspected At */
+            inspected_at: string | null;
+            /** Model Version */
+            model_version: string | null;
+            next: components["schemas"]["VehicleNeighbourOut"] | null;
+            previous: components["schemas"]["VehicleNeighbourOut"] | null;
+            /** Site Id */
+            site_id: string;
+            /** Station Code */
+            station_code: string;
+            /** Train External Ref */
+            train_external_ref: string;
+            /** Train No */
+            train_no: string | null;
+            /**
+             * Train Pass Id
+             * Format: uuid
+             */
+            train_pass_id: string;
+            vehicle: components["schemas"]["VehicleInTrainOut"];
         };
         /** ZoneOut */
         ZoneOut: {
@@ -586,6 +749,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrainPassDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_vehicle_pass_api_v1_vehicle_passes__vehicle_pass_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vehicle_pass_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VehiclePassDetailOut"];
                 };
             };
             /** @description Validation Error */

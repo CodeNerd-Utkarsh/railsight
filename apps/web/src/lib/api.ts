@@ -11,6 +11,9 @@ export type MvisSite = Schemas["MvisSiteOut"];
 export type TrainPass = Schemas["TrainPassOut"];
 export type TrainPassDetail = Schemas["TrainPassDetailOut"];
 export type VehicleInTrain = Schemas["VehicleInTrainOut"];
+export type VehiclePassDetail = Schemas["VehiclePassDetailOut"];
+export type Finding = Schemas["FindingOut"];
+export type CapturedImage = Schemas["ImageOut"];
 
 type GetPath = {
   [P in keyof paths]: paths[P] extends { get: unknown } ? P : never;
@@ -60,5 +63,9 @@ export const api = {
   trainPass: (id: string) =>
     get<"/api/v1/train-passes/{train_pass_id}">("/train-passes/{train_pass_id}", {
       path: { train_pass_id: id },
+    }),
+  vehiclePass: (id: string) =>
+    get<"/api/v1/vehicle-passes/{vehicle_pass_id}">("/vehicle-passes/{vehicle_pass_id}", {
+      path: { vehicle_pass_id: id },
     }),
 };
