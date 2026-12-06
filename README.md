@@ -10,7 +10,9 @@
 ```
 apps/web     React + TypeScript + Vite + Tailwind + TanStack Query   → :5173
 apps/api     Python FastAPI + SQLAlchemy 2 + Alembic                  → :8000  (/docs for OpenAPI)
-packages/contracts   Versioned JSON Schemas (MVIS manifest v1, …)
+packages/contracts   Versioned JSON Schemas (manifest.v1, fixture.v1)
+packages/mock-data   Synthetic rakes (LHB, BOXNHL) — fictional numbers, valid IR formats
+tools/               Synthetic image generator + MVIS train simulator (mock mode)
 infra/       Local infra config (SeaweedFS S3 identities)
 docker-compose.yml   PostgreSQL 16 · Redis 7 · SeaweedFS (S3 API :8333) · Mailpit (:8025)
 ```
@@ -31,13 +33,14 @@ make migrate     # create schema
 make seed        # mock master data: zones, divisions, MVIS sites, users (fictional)
 make api         # http://localhost:8000/docs
 make web         # http://localhost:5173
+make simulate    # send a mock LHB rake through the ingestion API (RAKE=boxnhl for freight)
 ```
 
 `make test` · `make lint` · `make help`
 
 ## Roadmap
 
-See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅**. Next: **M1 · First simulated train** (storage adapter, ingestion API, vehicle numbers, synthetic images, train simulator).
+See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅ · M1 First simulated train ✅**. Next: **M2 · Findings & review loop** (inspection worker, rake strip, image viewer, reviews).
 
 ## Disclaimer
 
