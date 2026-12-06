@@ -5,13 +5,157 @@
 > **Status: Phase 0 (Foundations), mock mode.** No cameras or AI models yet. Simulated trains, synthetic images and fixture-based "AI" bring the system to life, through the **same code paths** the live system will use. Switching to live is configuration only.
 > 📄 [Spec](docs/spec.md) · 🗺️ [Plan](docs/plan.md) · 🔬 [Research & vision](docs/project01.md) · 📋 [Board](https://github.com/users/CodeNerd-Utkarsh/projects/3)
 
-## Architecture (Phase 0)
+## How it works
+
+### 1 · System architecture
+
+```mermaid
+flowchart LR
+    subgraph WAYSIDE["🛤️ Wayside · MVIS site"]
+        CAM["HD line-scan cameras<br/>+ RFID reader<br/><i>(mock: train simulator)</i>"]
+    end
+
+    subgraph API["⚙️ RailSight API · FastAPI"]
+        ING["Ingestion<br/>POST /ingest/train-passes<br/>POST …/complete"]
+        VEH["Vehicle ID<br/>RFID → OCR → check digit"]
+        READ["Read APIs<br/>train passes · vehicles · images"]
+        REV["Review APIs<br/>confirm · change · false positive · add missed"]
+    end
+
+    subgraph DATA["🗄️ Data"]
+        S3[("Object storage · S3<br/>raw images, write-once<br/><i>SeaweedFS locally</i>")]
+        PG[("PostgreSQL<br/>passes · vehicles · findings · reviews")]
+        Q[["Redis queue<br/>1 job per vehicle"]]
+    end
+
+    subgraph WORKER["🧠 Inspection worker · ARQ"]
+        PIPE["Pipeline<br/>quality gate → inference → rules<br/>→ EN/HI text → roll-up"]
+    end
+
+    subgraph PORTS["🔌 Ports · mock ⇄ live by config"]
+        INF["InferenceProvider<br/><i>mock: ground truth in PNG</i><br/>live: CV model"]
+        DESC["DescriptionProvider<br/><i>mock: EN/HI templates</i><br/>live: VLM"]
+    end
+
+    subgraph UI["🖥️ Web UI · React"]
+        STRIP["Rake strip<br/>coloured by severity"]
+        VIEW["Image viewer<br/>AI boxes + review actions"]
+    end
+
+    ENG(["👷 TXR / SSE C&W<br/>at next station & yard"])
+
+    CAM -- "① manifest: consist, RFID, image hashes" --> ING
+    ING -- "② presigned upload URLs" --> CAM
+    CAM -- "③ PUT images directly" --> S3
+    ING --> VEH --> PG
+    ING -- "④ verify SHA-256" --> S3
+    ING -- "⑤ enqueue jobs" --> Q
+    Q --> PIPE
+    PIPE -- "read image" --> S3
+    PIPE <--> INF
+    PIPE <--> DESC
+    PIPE -- "⑥ findings + severity" --> PG
+    PG --> READ --> STRIP
+    READ -- "presigned GET" --> VIEW
+    VIEW -. "image bytes" .-> S3
+    ENG --> STRIP --> VIEW
+    VIEW -- "⑦ review" --> REV --> PG
+```
+
+**Why this shape**
+- **Images bypass the API.** Sites upload straight to object storage with presigned URLs, so a 600-axle rake (745 images) doesn't pass through API memory. The API only issues keys and checks hashes, and storage is write-once.
+- **One queue job per vehicle.** The worker scales horizontally and retries are safe: re-running a job updates the AI findings and keeps human reviews.
+- **Ports & adapters.** Cameras, AI models and IR systems (FOIS, NTES, CRIS) sit behind interfaces. Mock mode and live mode run the *same* code; only `RAILSIGHT_<PORT>=mock|live` changes.
+
+### 2 · Life of one train pass
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Site as MVIS site / simulator
+    participant API as RailSight API
+    participant S3 as Object storage
+    participant DB as PostgreSQL
+    participant Q as Redis queue
+    participant W as Inspection worker
+    participant UI as Web UI
+    actor Eng as SSE / TXR
+
+    Site->>API: POST /ingest/train-passes (manifest.v1)
+    API->>API: validate schema, identify vehicles (RFID → OCR → check digit)
+    API->>DB: train pass + vehicle passes + image rows (status: receiving)
+    API-->>Site: presigned PUT URL per image
+    par every image
+        Site->>S3: PUT image bytes
+    end
+    Site->>API: POST …/complete
+    API->>S3: verify SHA-256 of each image
+    API->>DB: status: queued
+    API->>Q: one job per vehicle
+    loop each vehicle (parallel workers)
+        Q->>W: inspect_vehicle_pass
+        W->>S3: read images
+        W->>W: inference → severity rules → EN/HI description
+        W->>DB: findings, vehicle severity, then train roll-up (row lock)
+    end
+    UI->>API: poll GET /train-passes/{id}
+    API-->>UI: rake strip: 4 Critical banner, 3 · 2 · 1 · 0
+    Eng->>UI: open vehicle, inspect AI boxes on the image
+    Eng->>API: POST /findings/{id}/reviews (confirm / change / false positive)
+    API->>DB: append review, recompute vehicle + train severity
+    API-->>UI: updated severities
+```
+
+### 3 · How severity is decided
+
+```mermaid
+flowchart TD
+    IMG["Each camera view"] --> UP{"Uploaded and<br/>SHA-256 OK?"}
+    UP -- no --> NI["View: Not inspected"]
+    UP -- yes --> QG{"Image quality OK?<br/>(wet lens, mud, glare)"}
+    QG -- no --> NI
+    QG -- yes --> AI["AI findings → rules table<br/>component × defect → severity"]
+    AI --> HUM{"Reviewed by a human?"}
+    HUM -- yes --> FINAL["Final severity = latest review"]
+    HUM -- no --> AISEV["Final severity = AI severity"]
+    FINAL --> VEH
+    AISEV --> VEH
+    NI --> VEH{"Vehicle roll-up"}
+    VEH --> R1["max of findings"]
+    R1 --> R2{"Any view not inspected<br/>and max below 3?"}
+    R2 -- yes --> V0["⬜ 0 · Not inspected<br/>(never shown as Fine)"]
+    R2 -- no --> V["Vehicle severity"]
+    V0 --> TR["Train = max of vehicles<br/>(same not-inspected rule)"]
+    V --> TR
+```
+
+| Level | Meaning | Action |
+|---|---|---|
+| 🟥 **4** | Critical | Attend before the train runs on |
+| 🟧 **3** | Inspect at next station | Examine at the next C&W point |
+| 🟨 **2** | Maintenance needed | Next scheduled maintenance |
+| 🟩 **1** | Fine & operational | — |
+| ⬜ **0** | Not inspected | Check manually (missing / unusable image) |
+
+### 4 · Train pass status
+
+```mermaid
+stateDiagram-v2
+    [*] --> receiving: manifest registered
+    receiving --> queued: /complete (hashes verified)
+    queued --> inspecting: first vehicle inspected
+    inspecting --> complete: every vehicle inspected
+    complete --> complete: reviews update severities
+```
+
+## Repository layout
 
 ```
 apps/web     React + TypeScript + Vite + Tailwind + TanStack Query   → :5173
 apps/api     Python FastAPI + SQLAlchemy 2 + Alembic                  → :8000  (/docs for OpenAPI)
-packages/contracts   Versioned JSON Schemas (manifest.v1, fixture.v1)
-packages/mock-data   Synthetic rakes (LHB, BOXNHL) — fictional numbers, valid IR formats
+             + ARQ inspection worker (app/worker.py)
+packages/contracts   Versioned JSON Schemas (manifest.v1, fixture.v1, inference-result.v1) + openapi.json
+packages/mock-data   Synthetic rakes (LHB, BOXNHL, 600-axle long haul) — fictional numbers, valid IR formats
 tools/               Synthetic image generator + MVIS train simulator (mock mode)
 infra/       Local infra config (SeaweedFS S3 identities)
 docker-compose.yml   PostgreSQL 16 · Redis 7 · SeaweedFS (S3 API :8333) · Mailpit (:8025)
