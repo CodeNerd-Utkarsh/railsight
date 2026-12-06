@@ -37,3 +37,18 @@ export type SeverityLevel = keyof typeof SEVERITY;
 export function severity(level: number) {
   return SEVERITY[(level in SEVERITY ? level : 0) as SeverityLevel];
 }
+
+/** Stroke colour for image overlays, by severity. */
+export const OVERLAY_COLOUR: Record<number, string> = {
+  0: "#64748b",
+  1: "#10b981",
+  2: "#eab308",
+  3: "#f97316",
+  4: "#dc2626",
+};
+
+/** Human wording for component / defect keys, e.g. brake_block → "Brake block". */
+export function humanise(key: string) {
+  const s = key.replaceAll("_", " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

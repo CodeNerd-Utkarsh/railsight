@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+/* AI finding boxes on the image viewer (positioned by OpenSeadragon). */
+.rs-overlay {
+  border: 3px solid var(--c);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  cursor: pointer;
+}
+.rs-overlay::after {
+  content: attr(data-label);
+  position: absolute;
+  left: -3px;
+  bottom: 100%;
+  white-space: nowrap;
+  background: var(--c);
+  color: white;
+  font: 600 11px/1.4 ui-sans-serif, system-ui;
+  padding: 1px 6px;
+  border-radius: 3px 3px 0 0;
+}
+.rs-overlay.rs-selected {
+  border-width: 4px;
+  box-shadow: 0 0 0 3px white, 0 0 18px var(--c);
+}
+.rs-hide-overlays .rs-overlay {
+  display: none;
+}

@@ -40,6 +40,142 @@
         "title": "CompleteOut",
         "type": "object"
       },
+      "FindingOut": {
+        "properties": {
+          "ai_severity": {
+            "title": "Ai Severity",
+            "type": "integer"
+          },
+          "component": {
+            "title": "Component",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "defect_type": {
+            "title": "Defect Type",
+            "type": "string"
+          },
+          "description_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description En"
+          },
+          "description_hi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Hi"
+          },
+          "final_severity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Severity"
+          },
+          "geometry": {
+            "additionalProperties": true,
+            "title": "Geometry",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "image_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Id"
+          },
+          "measurement": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewOut"
+            },
+            "title": "Reviews",
+            "type": "array"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "ai",
+              "human"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "image_id",
+          "component",
+          "defect_type",
+          "geometry",
+          "measurement",
+          "confidence",
+          "ai_severity",
+          "final_severity",
+          "severity",
+          "description_en",
+          "description_hi",
+          "model_version",
+          "source",
+          "reviews"
+        ],
+        "title": "FindingOut",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -73,6 +209,100 @@
           "database"
         ],
         "title": "HealthOut",
+        "type": "object"
+      },
+      "ImageOut": {
+        "properties": {
+          "axle": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Axle"
+          },
+          "bogie": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bogie"
+          },
+          "camera_id": {
+            "title": "Camera Id",
+            "type": "string"
+          },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Reason"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "quality_ok": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality Ok"
+          },
+          "upload_status": {
+            "title": "Upload Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "view": {
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "camera_id",
+          "view",
+          "bogie",
+          "axle",
+          "file_name",
+          "upload_status",
+          "quality_ok",
+          "failure_reason",
+          "url"
+        ],
+        "title": "ImageOut",
         "type": "object"
       },
       "MvisSiteOut": {
@@ -175,6 +405,61 @@
           "uploads"
         ],
         "title": "RegisterOut",
+        "type": "object"
+      },
+      "ReviewOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "new_severity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Severity"
+          },
+          "remarks": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remarks"
+          },
+          "reviewer_id": {
+            "format": "uuid",
+            "title": "Reviewer Id",
+            "type": "string"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reviewer_id",
+          "verdict",
+          "new_severity",
+          "remarks",
+          "created_at"
+        ],
+        "title": "ReviewOut",
         "type": "object"
       },
       "SystemInfo": {
@@ -701,6 +986,159 @@
         "title": "VehicleInTrainOut",
         "type": "object"
       },
+      "VehicleNeighbourOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "severity"
+        ],
+        "title": "VehicleNeighbourOut",
+        "type": "object"
+      },
+      "VehiclePassDetailOut": {
+        "properties": {
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "data_origin": {
+            "enum": [
+              "mock",
+              "live"
+            ],
+            "title": "Data Origin",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingOut"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "id_sources": {
+            "additionalProperties": true,
+            "title": "Id Sources",
+            "type": "object"
+          },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/ImageOut"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "inspected_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inspected At"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VehicleNeighbourOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VehicleNeighbourOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "station_code": {
+            "title": "Station Code",
+            "type": "string"
+          },
+          "train_external_ref": {
+            "title": "Train External Ref",
+            "type": "string"
+          },
+          "train_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train No"
+          },
+          "train_pass_id": {
+            "format": "uuid",
+            "title": "Train Pass Id",
+            "type": "string"
+          },
+          "vehicle": {
+            "$ref": "#/components/schemas/VehicleInTrainOut"
+          }
+        },
+        "required": [
+          "vehicle",
+          "train_pass_id",
+          "train_no",
+          "train_external_ref",
+          "site_id",
+          "station_code",
+          "captured_at",
+          "model_version",
+          "inspected_at",
+          "id_sources",
+          "data_origin",
+          "images",
+          "findings",
+          "previous",
+          "next"
+        ],
+        "title": "VehiclePassDetailOut",
+        "type": "object"
+      },
       "ZoneOut": {
         "properties": {
           "code": {
@@ -973,6 +1411,49 @@
         "summary": "Get Train Pass",
         "tags": [
           "train passes"
+        ]
+      }
+    },
+    "/api/v1/vehicle-passes/{vehicle_pass_id}": {
+      "get": {
+        "operationId": "get_vehicle_pass_api_v1_vehicle_passes__vehicle_pass_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vehicle_pass_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Vehicle Pass Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehiclePassDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Vehicle Pass",
+        "tags": [
+          "vehicle passes"
         ]
       }
     },

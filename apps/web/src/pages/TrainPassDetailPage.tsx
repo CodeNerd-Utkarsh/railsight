@@ -146,7 +146,15 @@ export function TrainPassDetailPage() {
                 onClick={() => setSelectedId(v.id)}
                 className={`cursor-pointer border-t border-slate-100 hover:bg-slate-50 ${v.id === selected?.id ? "bg-sky-50" : ""}`}
               >
-                <td className="px-4 py-2">{v.position}</td>
+                <td className="px-4 py-2">
+                  <Link
+                    to={`/vehicle-passes/${v.id}`}
+                    className="text-sky-700 hover:underline"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {v.position}
+                  </Link>
+                </td>
                 <td className="px-4 py-2 font-mono">
                   {v.vehicle_no ?? "—"}
                   {v.id_flag && (
@@ -203,7 +211,12 @@ function VehiclePanel({ v }: { v: VehicleInTrain }) {
         <p lang="hi" className="text-slate-600">
           {v.summary_hi}
         </p>
-        <p className="text-xs text-slate-400">The image viewer with AI overlays comes next (#9).</p>
+        <Link
+          to={`/vehicle-passes/${v.id}`}
+          className="inline-block rounded-md bg-slate-800 px-3 py-1.5 text-sm text-white hover:bg-slate-700"
+        >
+          Open images &amp; findings →
+        </Link>
       </div>
     </section>
   );
