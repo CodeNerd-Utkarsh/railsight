@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railsight.dev/contracts/manifest.v1.schema.json",
+  "title": "RailSight MVIS train-pass manifest v1",
+  "description": "Sent by an MVIS site (real edge agent or the mock train simulator) before images are uploaded. Mirrors RDSO-SPN-RE-MVIS-2018 Rev.1 / DFCCIL EoI logging needs: date-time, speed, axle count. See docs/project01.md §2.2 and §8.",
+  "type": "object",
+  "required": ["schema_version", "site_id", "train_pass_id", "captured_at", "axle_count", "consist"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "site_id": { "type": "string", "examples": ["MVIS-NR-DLI-01"] },
+    "station_code": { "type": "string" },
+    "zone": { "type": "string" },
+    "division": { "type": "string" },
+    "line": { "enum": ["UP", "DN"] },
+    "train_pass_id": { "type": "string", "description": "Unique per pass, generated at the site" },
+    "train_no": { "type": ["string", "null"], "pattern": "^[0-9]{5}$" },
+    "rake_ref_fois": { "type": ["string", "null"] },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "speed_kmph": { "type": "number", "minimum": 0, "maximum": 200 },
+    "axle_count": { "type": "integer", "minimum": 1, "maximum": 600 },
+    "data_origin": { "enum": ["mock", "live"] },
+    "consist": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["position", "images"],
+        "properties": {
+          "position": { "type": "integer", "minimum": 1 },
+          "vehicle_no": { "type": ["string", "null"] },
+          "type_code": { "type": ["string", "null"] },
+          "stock_type": { "enum": ["ICF", "LHB", "EMU", "VB", "WAGON", "LOCO", null] },
+          "id_source": {
+            "type": "object",
+            "properties": {
+              "rfid_epc": { "type": ["string", "null"] },
+              "ocr_text": { "type": ["string", "null"] },
+              "ocr_confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+            }
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["camera", "view", "object_key", "sha256"],
+              "properties": {
+                "camera": { "type": "string" },
+                "view": { "enum": ["left", "right", "under", "oblique"] },
+                "bogie": { "type": ["integer", "null"] },
+                "axle": { "type": ["integer", "null"] },
+                "object_key": { "type": "string" },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "quality": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rig_health": {
+      "type": "object",
+      "properties": {
+        "cameras_ok": { "type": "integer" },
+        "cameras_total": { "type": "integer" },
+        "lighting_ok": { "type": "boolean" },
+        "lens_wet": { "type": "boolean" }
+      }
+    }
+  }
+}

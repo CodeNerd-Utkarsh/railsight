@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "railsight-dev",
+      "credentials": [{ "accessKey": "railsight", "secretKey": "railsight-dev-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

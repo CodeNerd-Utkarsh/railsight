@@ -1,0 +1,50 @@
+# Local infrastructure for RailSight. Same services the live system uses (S3-compatible storage, Postgres, Redis);
+# only the external providers (cameras, AI, IR systems) are mocked — in the app, not here.
+name: railsight
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: railsight
+      POSTGRES_PASSWORD: railsight
+      POSTGRES_DB: railsight
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U railsight"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  # S3-compatible object storage for local dev (MinIO no longer ships public images).
+  # Prod uses AWS S3 (ap-south-1) or a MeitY-empanelled S3-compatible store — same S3 API.
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+    ports: ["8333:8333", "9333:9333"]
+    volumes:
+      - s3data:/data
+      - ./infra/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+
+  s3-init:
+    image: chrislusf/seaweedfs:latest
+    depends_on: [seaweedfs]
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      until echo 's3.bucket.list' | weed shell -master=seaweedfs:9333 >/dev/null 2>&1; do sleep 2; done;
+      echo 's3.bucket.create -name railsight-raw' | weed shell -master=seaweedfs:9333;
+      echo 'bucket ready';
+      "
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"]
+
+volumes:
+  pgdata:
+  s3data:
