@@ -1,50 +1,43 @@
-// Thin typed API client. Will be replaced by types generated from the FastAPI OpenAPI schema
-// (openapi-typescript) once the API surface grows.
+// Typed API client. Types come from the API's OpenAPI document:
+//   make api-types   (dumps packages/contracts/openapi.json, then runs `pnpm gen:api`)
+// Never edit api-types.ts by hand; CI fails if it drifts from the API.
 
-export type SystemInfo = {
-  app: string;
-  version: string;
-  env: string;
-  data_origin: "mock" | "live";
-  adapters: Record<string, "mock" | "live">;
-};
+import type { components, paths } from "./api-types";
 
-export type Health = { status: "ok" | "degraded"; database: string };
+type Schemas = components["schemas"];
+export type SystemInfo = Schemas["SystemInfo"];
+export type Health = Schemas["HealthOut"];
+export type MvisSite = Schemas["MvisSiteOut"];
+export type TrainPass = Schemas["TrainPassOut"];
 
-export type MvisSite = {
-  id: string;
-  station_code: string;
-  station_name: string;
-  division_code: string;
-  section: string | null;
-  health_status: string;
-  data_origin: string;
-};
+type GetPath = {
+  [P in keyof paths]: paths[P] extends { get: unknown } ? P : never;
+}[keyof paths];
 
-export type TrainPass = {
-  id: string;
-  external_ref: string;
-  site_id: string;
-  train_no: string | null;
-  direction: string | null;
-  started_at: string;
-  avg_speed_kmph: number | null;
-  axle_count: number | null;
-  vehicle_count: number | null;
-  severity: number;
-  status: string;
-  data_origin: string;
-};
+type JsonOf<P extends GetPath> = paths[P]["get"] extends {
+  responses: { 200: { content: { "application/json": infer T } } };
+}
+  ? T
+  : never;
 
-async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`/api/v1${path}`);
+/** Strip the /api/v1 prefix the client adds itself. */
+type Route<P extends string> = P extends `/api/v1${infer R}` ? R : never;
+
+async function get<P extends GetPath>(
+  path: Route<P>,
+  params?: Record<string, string | number>,
+): Promise<JsonOf<P>> {
+  const qs = params
+    ? "?" + new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]))
+    : "";
+  const res = await fetch(`/api/v1${path}${qs}`);
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${path}`);
-  return res.json() as Promise<T>;
+  return res.json() as Promise<JsonOf<P>>;
 }
 
 export const api = {
-  systemInfo: () => get<SystemInfo>("/system/info"),
-  health: () => get<Health>("/health"),
-  sites: () => get<MvisSite[]>("/sites"),
-  trainPasses: () => get<TrainPass[]>("/train-passes"),
+  systemInfo: () => get<"/api/v1/system/info">("/system/info"),
+  health: () => get<"/api/v1/health">("/health"),
+  sites: () => get<"/api/v1/sites">("/sites"),
+  trainPasses: (limit = 50) => get<"/api/v1/train-passes">("/train-passes", { limit }),
 };

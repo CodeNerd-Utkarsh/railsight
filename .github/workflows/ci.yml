@@ -22,6 +22,8 @@ jobs:
       - run: uv sync
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run pytest -q
+      - name: OpenAPI document is up to date
+        run: uv run python -m app.openapi_dump --check
       - name: Migrations apply on Postgres
         run: uv run alembic upgrade head && uv run python -m app.seed
 
@@ -45,6 +47,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm, cache-dependency-path: apps/web/pnpm-lock.yaml }
       - run: pnpm install --frozen-lockfile
+      - name: Generated API types are up to date
+        run: pnpm gen:api && git diff --exit-code src/lib/api-types.ts
       - run: pnpm typecheck && pnpm lint
       - run: pnpm test
       - run: pnpm build

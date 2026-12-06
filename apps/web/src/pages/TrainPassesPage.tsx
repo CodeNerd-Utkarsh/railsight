@@ -6,7 +6,7 @@ import { api } from "../lib/api";
 export function TrainPassesPage() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["train-passes"],
-    queryFn: api.trainPasses,
+    queryFn: () => api.trainPasses(),
   });
 
   return (

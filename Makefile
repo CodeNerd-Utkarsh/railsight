@@ -1,4 +1,4 @@
-.PHONY: help up down install migrate seed api worker web dev test lint preview simulate
+.PHONY: help up down install migrate seed api worker api-types web dev test lint preview simulate
 
 help:          ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -25,6 +25,10 @@ api:           ## Run API on :8000
 
 worker:        ## Run the inspection worker (ARQ; consumes jobs queued by /complete)
 	cd apps/api && uv run arq app.worker.WorkerSettings
+
+api-types:     ## Regenerate OpenAPI document + web TypeScript types (commit both)
+	cd apps/api && uv run python -m app.openapi_dump
+	cd apps/web && pnpm gen:api
 
 web:           ## Run web UI on :5173
 	cd apps/web && pnpm dev
