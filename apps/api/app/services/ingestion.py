@@ -13,6 +13,7 @@ from app.core.config import get_settings
 from app.models import CapturedImage, MvisSite, TrainPass, VehiclePass
 from app.models.enums import Direction, ProcessingStatus, UploadStatus
 from app.queue import JobQueue
+from app.services.vehicle_identity import resolve_vehicle
 from app.storage import ObjectAlreadyExists, RawImageStore, raw_image_key
 
 
@@ -106,15 +107,12 @@ async def register_train_pass(
     )
     session.add(tp)
     for v in manifest["consist"]:
+        vehicle_no, id_info = await resolve_vehicle(session, v)
         vp = VehiclePass(
             train_pass=tp,
             position=v["position"],
-            id_sources={
-                "claimed_vehicle_no": v.get("vehicle_no"),
-                "type_code": v.get("type_code"),
-                "stock_type": v.get("stock_type"),
-                **(v.get("id_source") or {}),
-            },
+            vehicle_no=vehicle_no,
+            id_sources=id_info,
             data_origin=origin,
         )
         session.add(vp)
