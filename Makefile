@@ -1,4 +1,4 @@
-.PHONY: help up down install migrate seed api web dev test lint preview
+.PHONY: help up down install migrate seed api web dev test lint preview simulate
 
 help:          ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -37,3 +37,7 @@ lint:          ## Lint & typecheck
 
 preview:       ## Render a gallery of synthetic images into .data/preview
 	cd tools && uv run railsight-imagegen --out ../.data/preview
+
+RAKE ?= lhb
+simulate:      ## Send a simulated train through the ingestion API (RAKE=lhb|boxnhl, ARGS=...)
+	cd tools && uv run railsight-sim --rake $(RAKE) $(ARGS)
