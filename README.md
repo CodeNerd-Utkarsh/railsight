@@ -1,5 +1,7 @@
 # RailSight 🚆
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI](https://github.com/CodeNerd-Utkarsh/railsight/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeNerd-Utkarsh/railsight/actions/workflows/ci.yml)
+
 **AI visual rail inspection platform for Indian Railways / DFCCIL.** It ingests images of the running gear and underframe of moving trains from wayside MVIS stations, runs AI inspection coach by coach and wagon by wagon, and gives C&W engineers and TXRs a fast review UI with IR-aligned severity flags.
 
 > **Status: Phase 0 (Foundations), mock mode.** No cameras or AI models yet. Simulated trains, synthetic images and fixture-based "AI" bring the system to life, through the **same code paths** the live system will use. Switching to live is configuration only.
@@ -175,6 +177,10 @@ make e2e         # Playwright happy path: simulate → review → severities upd
 ## Roadmap
 
 See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅ · M1 First simulated train ✅**. **M2 · Findings & review loop ✅ (Phase 0 exit)**. Next: **M3 · Operational workflow** (login + RBAC, critical alerts, review queue, live updates, Hindi/PWA, audit log).
+
+## License
+
+RailSight is open source under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). Contributions are welcome: open an issue or a pull request (one branch per issue, conventional commits, CI green; see [`docs/plan.md`](docs/plan.md) §5–6).
 
 ## Disclaimer
 
