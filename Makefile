@@ -1,4 +1,4 @@
-.PHONY: help up down install migrate seed api web dev test lint
+.PHONY: help up down install migrate seed api web dev test lint preview
 
 help:          ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -9,8 +9,9 @@ up:            ## Start Postgres, Redis, SeaweedFS (S3), Mailpit
 down:          ## Stop local infrastructure
 	docker compose down
 
-install:       ## Install API + web dependencies
+install:       ## Install API, tools + web dependencies
 	cd apps/api && uv sync
+	cd tools && uv sync
 	cd apps/web && pnpm install
 
 migrate:       ## Apply DB migrations
@@ -27,8 +28,12 @@ web:           ## Run web UI on :5173
 
 test:          ## Run all tests
 	cd apps/api && uv run pytest -q
+	cd tools && uv run pytest -q
 	cd apps/web && pnpm test
 
 lint:          ## Lint & typecheck
 	cd apps/api && uv run ruff check . && uv run ruff format --check .
 	cd apps/web && pnpm lint && pnpm typecheck
+
+preview:       ## Render a gallery of synthetic images into .data/preview
+	cd tools && uv run railsight-imagegen --out ../.data/preview

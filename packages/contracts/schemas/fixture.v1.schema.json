@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railsight.dev/contracts/fixture.v1.schema.json",
+  "title": "RailSight synthetic-image ground truth v1",
+  "description": "Embedded in each synthetic PNG as the 'railsight:fixture' text chunk. Read by FixtureInference (mock InferenceProvider) from object storage. Same findings shape as inference-result.v1.",
+  "type": "object",
+  "required": ["schema_version", "quality_ok", "findings"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "quality_ok": { "type": "boolean" },
+    "quality": { "type": "number", "minimum": 0, "maximum": 1 },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "generator": { "type": "object" }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["component", "defect_type", "geometry", "confidence", "severity"],
+      "properties": {
+        "component": { "type": "string" },
+        "defect_type": { "type": "string" },
+        "geometry": {
+          "type": "object",
+          "required": ["type", "x", "y", "w", "h"],
+          "properties": {
+            "type": { "const": "bbox" },
+            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+            "y": { "type": "number", "minimum": 0, "maximum": 1 },
+            "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+          }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "severity": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "measurement": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

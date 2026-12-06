@@ -5,4 +5,5 @@ Versioned JSON Schemas shared by every producer/consumer. Mock and live adapters
 | Schema | Producer → Consumer |
 |---|---|
 | `schemas/manifest.v1.schema.json` | MVIS site / train simulator → Ingestion API |
-| `inference-result.v1` *(planned)* | InferenceProvider (mock fixture / live model) → pipeline |
+| `schemas/fixture.v1.schema.json` | Synthetic image generator → FixtureInference (embedded in PNG `railsight:fixture` chunk) |
+| `inference-result.v1` *(planned, #6)* | InferenceProvider (mock fixture / live model) → pipeline |
