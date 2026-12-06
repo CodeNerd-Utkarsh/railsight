@@ -19,8 +19,12 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 RAKES_DIR = REPO_ROOT / "packages" / "mock-data" / "rakes"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-RAKES = {"lhb": "lhb-raj-01.json", "boxnhl": "boxnhl-01.json"}
-DEFAULT_SITE = {"lhb": "MVIS-NR-DLI-01", "boxnhl": "MVIS-DFC-W-01"}
+RAKES = {
+    "lhb": "lhb-raj-01.json",
+    "boxnhl": "boxnhl-01.json",
+    "boxnhl600": "boxnhl-lh-600.json",  # 600 axles, for the load test (NFR-03)
+}
+DEFAULT_SITE = {"lhb": "MVIS-NR-DLI-01", "boxnhl": "MVIS-DFC-W-01", "boxnhl600": "MVIS-DFC-W-01"}
 
 # Probability per vehicle (before --defect-scale).
 P_CRITICAL, P_SEV3, P_SEV2, P_NOT_INSPECTED = 0.015, 0.05, 0.12, 0.015

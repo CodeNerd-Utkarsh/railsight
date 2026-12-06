@@ -96,10 +96,58 @@ def boxnhl_rake(rng: random.Random) -> dict:
     }
 
 
+def long_haul_rake(rng: random.Random, taken: set[str]) -> dict:
+    """600 axles: 2 × WAG-9 (6 axles each) + 147 BOXNHL (4 each), like DFC long-haul trains.
+    Used by the Phase 0 load test (NFR-03)."""
+    stock = [
+        {
+            "position": pos,
+            "vehicle_no": no,
+            "stock_type": "LOCO",
+            "type_code": "WAG-9",
+            "bogie_type": "Co-Co",
+            "owning_railway": "WR",
+            "base_depot": "VTA ELS (simulated)",
+        }
+        for pos, no in ((1, "41377"), (2, "41378"))
+    ]
+    for i in range(3, 150):
+        while True:
+            no = make_wagon_number(
+                10, rng.choice([1, 3, 6, 8, 16]), rng.randint(15, 24), rng.randint(1000, 9999)
+            )
+            if no not in taken:
+                break
+        taken.add(no)
+        stock.append(
+            {
+                "position": i,
+                "vehicle_no": no,
+                "stock_type": "WAGON",
+                "type_code": "BOXNHL",
+                "bogie_type": "CASNUB 22HS",
+                "owning_railway": no[2:4],
+                "base_depot": "WDFC long-haul pool (simulated)",
+            }
+        )
+    axles = sum(6 if v["stock_type"] == "LOCO" else 4 for v in stock)
+    assert axles == 600, axles
+    return {
+        "rake_id": "BOXNHL-LH-600",
+        "description": "Synthetic 600-axle long-haul rake: 2 × WAG-9 + 147 BOXNHL (fictional numbers)",
+        "default_train_no": None,
+        "stock": stock,
+    }
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rng = random.Random(20261206)
-    for rake in (lhb_rake(rng), boxnhl_rake(rng)):
+    # Order matters: rakes generated earlier keep their numbers when new ones are added.
+    rakes = [lhb_rake(rng), boxnhl_rake(rng)]
+    taken = {v["vehicle_no"] for r in rakes for v in r["stock"]}
+    rakes.append(long_haul_rake(random.Random(600), taken))
+    for rake in rakes:
         for v in rake["stock"]:
             v["rfid_epc"] = epc(v["vehicle_no"])
         path = OUT / f"{rake['rake_id'].lower()}.json"

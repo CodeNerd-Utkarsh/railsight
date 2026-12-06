@@ -1,4 +1,4 @@
-.PHONY: help up down install migrate seed api worker api-types web dev test lint preview simulate
+.PHONY: help up down install migrate seed api worker api-types web dev test lint preview simulate load e2e
 
 help:          ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -48,3 +48,9 @@ preview:       ## Render a gallery of synthetic images into .data/preview
 RAKE ?= lhb
 simulate:      ## Send a simulated train through the ingestion API (RAKE=lhb|boxnhl, ARGS=...)
 	cd tools && uv run railsight-sim --rake $(RAKE) $(ARGS)
+
+load:          ## Load test: one rake through API + worker, checked against ground truth (RAKE=boxnhl600)
+	cd tools && uv run railsight-load --rake $(or $(LOAD_RAKE),boxnhl600) $(ARGS)
+
+e2e:           ## Playwright happy path (needs make up/api/worker running; uses local Chrome)
+	cd apps/web && PW_CHANNEL=chrome pnpm e2e
