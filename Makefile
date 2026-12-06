@@ -1,4 +1,4 @@
-.PHONY: help up down install migrate seed api web dev test lint preview simulate
+.PHONY: help up down install migrate seed api worker web dev test lint preview simulate
 
 help:          ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -22,6 +22,9 @@ seed:          ## Load mock master data (zones, divisions, MVIS sites, users)
 
 api:           ## Run API on :8000
 	cd apps/api && uv run uvicorn app.main:app --reload --port 8000
+
+worker:        ## Run the inspection worker (ARQ; consumes jobs queued by /complete)
+	cd apps/api && uv run arq app.worker.WorkerSettings
 
 web:           ## Run web UI on :5173
 	cd apps/web && pnpm dev

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railsight.dev/contracts/inference-result.v1.schema.json",
+  "title": "RailSight inference result v1",
+  "description": "What every InferenceProvider (mock fixture or live model) returns for one image. Geometry is normalised to 0..1 of the image size.",
+  "type": "object",
+  "required": ["model_version", "quality_ok", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "model_version": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "quality_ok": { "type": "boolean" },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["component", "defect_type", "geometry", "confidence", "severity"],
+      "additionalProperties": false,
+      "properties": {
+        "component": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "defect_type": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "geometry": {
+          "type": "object",
+          "required": ["type", "x", "y", "w", "h"],
+          "properties": {
+            "type": { "const": "bbox" },
+            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+            "y": { "type": "number", "minimum": 0, "maximum": 1 },
+            "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+          }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "severity": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "measurement": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

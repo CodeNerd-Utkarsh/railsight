@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, JSONType, TimestampMixin, enum_column
@@ -62,6 +62,8 @@ class VehiclePass(Base, TimestampMixin):
     review_status: Mapped[ReviewStatus] = mapped_column(
         enum_column(ReviewStatus), default=ReviewStatus.pending
     )
+    inspected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    model_version: Mapped[str | None] = mapped_column(String(60))
     data_origin: Mapped[str] = mapped_column(String(10), default="mock")
 
     train_pass: Mapped[TrainPass] = relationship(back_populates="vehicle_passes")
@@ -91,6 +93,7 @@ class CapturedImage(Base, TimestampMixin):
     width: Mapped[int | None] = mapped_column(Integer)
     height: Mapped[int | None] = mapped_column(Integer)
     quality_score: Mapped[float | None] = mapped_column(Float)
+    quality_ok: Mapped[bool | None] = mapped_column(Boolean)  # None until inspected
     capture_params: Mapped[dict] = mapped_column(JSONType, default=dict)
     data_origin: Mapped[str] = mapped_column(String(10), default="mock")
 

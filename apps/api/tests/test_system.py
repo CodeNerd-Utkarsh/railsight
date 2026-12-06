@@ -28,25 +28,16 @@ def test_default_adapters_are_mock():
     assert isinstance(get_adapter("inference"), mock.FixtureInference)
 
 
-async def test_fixture_inference_returns_ground_truth():
-    result = await mock.FixtureInference().inspect_image(
-        "s3://raw/x.png",
-        {
-            "fixture": {
-                "findings": [
-                    {
-                        "component": "brake_block",
-                        "defect_type": "missing",
-                        "geometry": {"type": "bbox", "x": 0.1, "y": 0.2, "w": 0.1, "h": 0.1},
-                        "confidence": 0.98,
-                        "severity": 4,
-                    }
-                ]
-            }
-        },
+async def test_fixture_inference_reads_ground_truth_from_storage(fake_store):
+    from tests.pngs import finding, fixture, png
+
+    fake_store.objects["raw/x.png"] = png(fixture(finding("brake_block", "missing", 4)))
+    result = await mock.FixtureInference(store=fake_store).inspect_image(
+        "s3://railsight-raw/raw/x.png", {}
     )
-    assert result.model_version == "mock-fixture-v1"
+    assert result.model_version == "mock-fixture-v1" and result.quality_ok
     assert result.findings[0].severity == 4
+    assert result.findings[0].geometry["type"] == "bbox"
 
 
 def test_models_create_on_sqlite():
