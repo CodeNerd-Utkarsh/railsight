@@ -3,7 +3,7 @@
 **AI visual rail inspection platform for Indian Railways / DFCCIL.** It ingests images of the running gear and underframe of moving trains from wayside MVIS stations, runs AI inspection coach by coach and wagon by wagon, and gives C&W engineers and TXRs a fast review UI with IR-aligned severity flags.
 
 > **Status: Phase 0 (Foundations), mock mode.** No cameras or AI models yet. Simulated trains, synthetic images and fixture-based "AI" bring the system to life, through the **same code paths** the live system will use. Switching to live is configuration only.
-> Full spec: [`docs/project01.md`](docs/project01.md) · Board: [GitHub Project](https://github.com/users/CodeNerd-Utkarsh/projects/3)
+> 📄 [Spec](docs/spec.md) · 🗺️ [Plan](docs/plan.md) · 🔬 [Research & vision](docs/project01.md) · 📋 [Board](https://github.com/users/CodeNerd-Utkarsh/projects/3)
 
 ## Architecture (Phase 0)
 
@@ -37,7 +37,7 @@ make web         # http://localhost:5173
 
 ## Roadmap
 
-See [`docs/project01.md` §14](docs/project01.md). Next up: ingestion API + signed uploads, synthetic image generator, train simulator (LHB rake / BOXNHL rake), fixture inference pipeline, and the vehicle inspection viewer.
+See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅**. Next: **M1 · First simulated train** (storage adapter, ingestion API, vehicle numbers, synthetic images, train simulator).
 
 ## Disclaimer
 
