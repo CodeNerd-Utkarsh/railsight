@@ -52,7 +52,7 @@ flowchart LR
 | **TrainRunningProvider** (ETA to next C&W point) | Timetable fixture + simulated delay | NTES / ICMS |
 | **Notifier** | In-app notifications + local mail catcher (Mailpit) + console | FCM push, DLT-registered SMS, email |
 | **MaintenanceSink** | Local `maintenance_entry` table | CRIS maintenance apps |
-| **Object storage** | **Not mocked.** MinIO (S3-compatible) locally | AWS S3 / MeitY-empanelled S3-compatible storage |
+| **Object storage** | **Not mocked.** SeaweedFS (S3-compatible) locally | AWS S3 / MeitY-empanelled S3-compatible storage |
 
 **Rules that keep "mock" honest (A3)**
 1. **Same code path:** simulator data enters through the same `POST /ingest/train-passes` + signed-upload flow a real station will use. There is no direct DB seeding for train passes, only for master data (stations, vehicles, users).
@@ -71,7 +71,7 @@ flowchart LR
   3. **Public rail-defect datasets / IR pilot data** later, for training real models.
 
 ### Local dev stack
-`docker compose`: PostgreSQL, MinIO, Redis (or RabbitMQ), Mailpit, API, worker, web. Command: `make seed && make simulate TRAIN=lhb` brings the UI to life.
+`docker compose`: PostgreSQL, SeaweedFS (S3 API), Redis, Mailpit; API, worker and web run via `make`. Command: `make seed && make simulate TRAIN=lhb` brings the UI to life.
 
 ### "Live-ready" definition of done
 - [ ] All ports have a live adapter stub with contract tests passing against the mock
@@ -418,7 +418,7 @@ External alerts (OMRS/WILD/HAHW) ─> Vehicle
 | Frontend | React + TypeScript (web + installable **PWA** for Android), Vite, TanStack Query, OpenSeadragon, SVG/Konva overlays, i18n (EN/HI), Playwright tests |
 | Backend API | Python **FastAPI** (close to the ML stack); REST + SSE/WebSocket for live boards |
 | Queue / orchestration | RabbitMQ / Kafka / SQS; Celery or Temporal for pipeline steps |
-| Storage | S3-compatible object storage with **object lock** (India region); PostgreSQL (+ JSONB); Redis |
+| Storage | S3-compatible object storage with **object lock** (India region; **SeaweedFS** locally, since MinIO no longer ships public images); PostgreSQL 16 (+ JSONB); Redis |
 | ML serving | PyTorch → ONNX/TensorRT; Triton on GPU workers; VLM via API (e.g. Claude, subject to data-residency approval) or a self-hosted open model in India |
 | Edge box | NVIDIA Jetson / industrial GPU PC rated for heat and dust (IP65 enclosure), containerised agent, local buffer |
 | Alerts | Push (FCM), **SMS gateway (India DLT-registered)**, email, control-room screen |
