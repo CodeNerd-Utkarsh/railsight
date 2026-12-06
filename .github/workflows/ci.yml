@@ -25,6 +25,16 @@ jobs:
       - name: Migrations apply on Postgres
         run: uv run alembic upgrade head && uv run python -m app.seed
 
+  tools:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: tools } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest -q
+
   web:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/web } }
