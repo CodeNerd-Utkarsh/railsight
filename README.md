@@ -35,13 +35,15 @@ make api         # http://localhost:8000/docs
 make worker      # inspection worker: mock AI findings + severity roll-up
 make web         # http://localhost:5173
 make simulate    # send a mock LHB rake through the ingestion API (RAKE=boxnhl for freight)
+make load        # 600-axle rake through API + worker, checked against ground truth
+make e2e         # Playwright happy path: simulate → review → severities update
 ```
 
 `make test` · `make lint` · `make help`
 
 ## Roadmap
 
-See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅ · M1 First simulated train ✅**. In progress: **M2 · Findings & review loop**. Inspection worker (#6) done; next are the rake strip, image viewer and reviews.
+See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅ · M1 First simulated train ✅**. **M2 · Findings & review loop ✅ (Phase 0 exit)**. Next: **M3 · Operational workflow** (login + RBAC, critical alerts, review queue, live updates, Hindi/PWA, audit log).
 
 ## Disclaimer
 

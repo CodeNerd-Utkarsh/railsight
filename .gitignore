@@ -21,3 +21,8 @@ dist/
 
 # Local data volumes
 .data/
+
+# Playwright / load test output
+apps/web/playwright-report/
+apps/web/test-results/
+load-report.json

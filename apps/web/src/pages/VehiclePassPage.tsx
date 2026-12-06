@@ -124,7 +124,9 @@ function VehiclePass({ id }: { id: string }) {
           </p>
         </div>
         <div className="flex flex-col items-end gap-2">
-          {v.inspected ? <SeverityBadge level={v.severity} /> : <span>Inspection pending…</span>}
+          <span data-testid="vehicle-severity">
+            {v.inspected ? <SeverityBadge level={v.severity} /> : "Inspection pending…"}
+          </span>
           <div className="flex gap-2 text-sm">
             <Neighbour to={data.previous} label="← Previous" />
             <Neighbour to={data.next} label="Next →" />

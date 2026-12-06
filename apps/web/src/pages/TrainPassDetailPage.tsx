@@ -63,7 +63,9 @@ export function TrainPassDetailPage() {
           </p>
         </div>
         <div className="flex flex-col items-end gap-1.5">
-          <SeverityBadge level={data.severity} />
+          <span data-testid="train-severity">
+            <SeverityBadge level={data.severity} />
+          </span>
           <span className="text-xs text-slate-500">
             {done
               ? `Inspected ${data.vehicles_inspected}/${data.vehicles.length} vehicles`

@@ -11,6 +11,7 @@ dependencies = [
 [project.scripts]
 railsight-imagegen = "railsight_tools.imagegen.cli:main"
 railsight-sim = "railsight_tools.simulator.cli:main"
+railsight-load = "railsight_tools.simulator.load:main"
 
 [build-system]
 requires = ["hatchling"]

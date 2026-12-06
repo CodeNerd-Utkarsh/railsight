@@ -84,3 +84,20 @@ def test_embedded_ground_truth_is_a_valid_inference_result():
         )
         n += len(fx["findings"])
     assert n > 0
+
+
+def test_long_haul_rake_is_600_axles():
+    rake = load_rake("boxnhl600")
+    sim_axles = sum(6 if v["stock_type"] == "LOCO" else 4 for v in rake["stock"])
+    assert sim_axles == 600 and len(rake["stock"]) == 149
+    numbers = [v["vehicle_no"] for v in rake["stock"]]
+    others = {v["vehicle_no"] for r in ("lhb", "boxnhl") for v in load_rake(r)["stock"]}
+    assert len(set(numbers)) == 149 and not set(numbers) & others
+
+
+def test_expected_train_severity_mirrors_api_rule():
+    from railsight_tools.simulator.load import expected_train_severity
+
+    assert expected_train_severity([1, 2, 1]) == 2
+    assert expected_train_severity([1, 0, 2]) == 0
+    assert expected_train_severity([0, 3]) == 3
