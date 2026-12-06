@@ -9,6 +9,8 @@ export type SystemInfo = Schemas["SystemInfo"];
 export type Health = Schemas["HealthOut"];
 export type MvisSite = Schemas["MvisSiteOut"];
 export type TrainPass = Schemas["TrainPassOut"];
+export type TrainPassDetail = Schemas["TrainPassDetailOut"];
+export type VehicleInTrain = Schemas["VehicleInTrainOut"];
 
 type GetPath = {
   [P in keyof paths]: paths[P] extends { get: unknown } ? P : never;
@@ -24,20 +26,39 @@ type JsonOf<P extends GetPath> = paths[P]["get"] extends {
 type Route<P extends string> = P extends `/api/v1${infer R}` ? R : never;
 
 async function get<P extends GetPath>(
-  path: Route<P>,
-  params?: Record<string, string | number>,
+  route: Route<P>,
+  opts: { path?: Record<string, string>; query?: Record<string, string | number> } = {},
 ): Promise<JsonOf<P>> {
-  const qs = params
-    ? "?" + new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]))
+  const url = (route as string).replace(/\{(\w+)\}/g, (_, k: string) => {
+    const v = opts.path?.[k];
+    if (v === undefined) throw new Error(`missing path parameter ${k}`);
+    return encodeURIComponent(v);
+  });
+  const qs = opts.query
+    ? "?" + new URLSearchParams(Object.entries(opts.query).map(([k, v]) => [k, String(v)]))
     : "";
-  const res = await fetch(`/api/v1${path}${qs}`);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${path}`);
+  const res = await fetch(`/api/v1${url}${qs}`);
+  if (!res.ok) throw new ApiError(res.status, `${res.status} ${res.statusText} — ${url}`);
   return res.json() as Promise<JsonOf<P>>;
+}
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+  }
 }
 
 export const api = {
   systemInfo: () => get<"/api/v1/system/info">("/system/info"),
   health: () => get<"/api/v1/health">("/health"),
   sites: () => get<"/api/v1/sites">("/sites"),
-  trainPasses: (limit = 50) => get<"/api/v1/train-passes">("/train-passes", { limit }),
+  trainPasses: (limit = 50) =>
+    get<"/api/v1/train-passes">("/train-passes", { query: { limit } }),
+  trainPass: (id: string) =>
+    get<"/api/v1/train-passes/{train_pass_id}">("/train-passes/{train_pass_id}", {
+      path: { train_pass_id: id },
+    }),
 };
