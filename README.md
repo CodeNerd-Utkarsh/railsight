@@ -10,56 +10,43 @@
 ### 1 · System architecture
 
 ```mermaid
-flowchart LR
-    subgraph WAYSIDE["🛤️ Wayside · MVIS site"]
-        CAM["HD line-scan cameras<br/>+ RFID reader<br/><i>(mock: train simulator)</i>"]
-    end
+flowchart TB
+    CAM["🛤️ <b>MVIS wayside site</b><br/>HD cameras + RFID reader<br/><i>mock mode: train simulator</i>"]
 
     subgraph API["⚙️ RailSight API · FastAPI"]
-        ING["Ingestion<br/>POST /ingest/train-passes<br/>POST …/complete"]
-        VEH["Vehicle ID<br/>RFID → OCR → check digit"]
-        READ["Read APIs<br/>train passes · vehicles · images"]
-        REV["Review APIs<br/>confirm · change · false positive · add missed"]
+        direction LR
+        ING["<b>Ingestion</b><br/>validate manifest<br/>identify vehicles · RFID → OCR → check digit<br/>issue upload URLs · verify SHA-256"]
+        QRY["<b>Query & review APIs</b><br/>train passes · vehicles · images<br/>confirm · change · false positive · add missed"]
     end
 
-    subgraph DATA["🗄️ Data"]
-        S3[("Object storage · S3<br/>raw images, write-once<br/><i>SeaweedFS locally</i>")]
-        PG[("PostgreSQL<br/>passes · vehicles · findings · reviews")]
-        Q[["Redis queue<br/>1 job per vehicle"]]
+    subgraph DATA["🗄️ Data layer"]
+        direction LR
+        S3[("<b>Object storage · S3</b><br/>raw images, write-once")]
+        Q[["<b>Redis queue</b><br/>1 job per vehicle"]]
+        PG[("<b>PostgreSQL</b><br/>passes · findings · reviews")]
     end
 
-    subgraph WORKER["🧠 Inspection worker · ARQ"]
-        PIPE["Pipeline<br/>quality gate → inference → rules<br/>→ EN/HI text → roll-up"]
+    subgraph WORKER["🧠 Inspection workers × N · ARQ"]
+        direction LR
+        PIPE["quality gate → inference → severity rules<br/>→ EN/HI description → vehicle & train roll-up"]
+        PORTS["<b>Ports</b> · mock ⇄ live by config<br/>InferenceProvider · DescriptionProvider"]
+        PIPE <--> PORTS
     end
 
-    subgraph PORTS["🔌 Ports · mock ⇄ live by config"]
-        INF["InferenceProvider<br/><i>mock: ground truth in PNG</i><br/>live: CV model"]
-        DESC["DescriptionProvider<br/><i>mock: EN/HI templates</i><br/>live: VLM"]
-    end
+    UI["🖥️ <b>Web UI · React</b><br/>rake strip by severity · image viewer with AI boxes · review actions"]
+    ENG(["👷 TXR / SSE C&W<br/>next station & yard"])
 
-    subgraph UI["🖥️ Web UI · React"]
-        STRIP["Rake strip<br/>coloured by severity"]
-        VIEW["Image viewer<br/>AI boxes + review actions"]
-    end
-
-    ENG(["👷 TXR / SSE C&W<br/>at next station & yard"])
-
-    CAM -- "① manifest: consist, RFID, image hashes" --> ING
+    CAM -- "① manifest" --> ING
     ING -- "② presigned upload URLs" --> CAM
-    CAM -- "③ PUT images directly" --> S3
-    ING --> VEH --> PG
-    ING -- "④ verify SHA-256" --> S3
-    ING -- "⑤ enqueue jobs" --> Q
-    Q --> PIPE
-    PIPE -- "read image" --> S3
-    PIPE <--> INF
-    PIPE <--> DESC
-    PIPE -- "⑥ findings + severity" --> PG
-    PG --> READ --> STRIP
-    READ -- "presigned GET" --> VIEW
-    VIEW -. "image bytes" .-> S3
-    ENG --> STRIP --> VIEW
-    VIEW -- "⑦ review" --> REV --> PG
+    CAM == "③ images, direct upload" ==> S3
+    ING -- "④ enqueue after hash check" --> Q
+    Q -- "⑤ job" --> PIPE
+    S3 -. "read images" .-> PIPE
+    PIPE -- "⑥ findings + severities" --> PG
+    PG <--> QRY
+    QRY <-- "⑦ poll · review" --> UI
+    S3 -. "presigned GET" .-> UI
+    ENG --> UI
 ```
 
 **Why this shape**
