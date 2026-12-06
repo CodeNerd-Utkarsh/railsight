@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type { CapturedImage, Finding } from "../lib/api";
 import { humanise } from "../lib/severity";
 import { SeverityBadge } from "./SeverityBadge";
@@ -11,9 +13,12 @@ type Props = {
   onLang: (l: Lang) => void;
   selectedId?: string;
   onSelect: (f: Finding) => void;
+  /** Rendered under the selected finding (review actions). */
+  renderSelected?: (f: Finding) => ReactNode;
 };
 
-export function FindingsPanel({ findings, images, lang, onLang, selectedId, onSelect }: Props) {
+export function FindingsPanel(props: Props) {
+  const { findings, images, lang, onLang, selectedId, onSelect, renderSelected } = props;
   const camera = (id: string | null) => images.find((i) => i.id === id)?.camera_id ?? "—";
   return (
     <section aria-label="Findings" className="space-y-3">
@@ -62,9 +67,11 @@ export function FindingsPanel({ findings, images, lang, onLang, selectedId, onSe
               </p>
               <p className="mt-1 text-xs text-slate-400">
                 {humanise(f.component)} · {humanise(f.defect_type)} · {f.source === "human" ? "added by reviewer" : f.model_version}
+                {f.reviews.length > 0 && ` · ${f.reviews.length} review${f.reviews.length > 1 ? "s" : ""}`}
                 {f.final_severity != null && f.final_severity !== f.ai_severity && ` · AI said ${f.ai_severity}`}
               </p>
             </button>
+            {selectedId === f.id && renderSelected?.(f)}
           </li>
         ))}
       </ul>

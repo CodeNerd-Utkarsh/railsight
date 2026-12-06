@@ -59,6 +59,8 @@ def _result_document(r: InferenceResult) -> dict:
 
 
 def _summary(vp_findings: list[Finding], inspected: int, expected: int) -> tuple[str, str]:
+    # Findings a reviewer marked as false positive (final severity Fine) do not headline.
+    vp_findings = [f for f in vp_findings if effective_severity(f) >= 2]
     missing = expected - inspected
     gap_en = f" {missing} of {expected} views not inspected." if missing else ""
     gap_hi = f" {expected} में से {missing} दृश्य जाँचे नहीं जा सके।" if missing else ""
@@ -170,37 +172,11 @@ async def inspect_vehicle_pass(
             vp.findings.remove(f)
             await session.delete(f)
 
-    findings = list(vp.findings)
-    vp.coverage_pct = round(100.0 * inspected / expected, 1) if expected else 0.0
-    vp.severity = vehicle_severity(
-        (effective_severity(f) for f in findings),
-        all_views_inspected=expected > 0 and inspected == expected,
-    )
-    vp.summary_en, vp.summary_hi = _summary(findings, inspected, expected)
+    refresh_vehicle(vp)
     vp.model_version = ",".join(sorted(model_versions)) or None
     vp.inspected_at = datetime.now(UTC)
     await session.flush()
-
-    # Train roll-up under a row lock, so concurrent vehicle jobs serialise here and the last
-    # one to commit sees every vehicle's result.
-    tp = await session.scalar(
-        select(TrainPass)
-        .where(TrainPass.id == tp.id)
-        .with_for_update()
-        .execution_options(populate_existing=True)
-    )
-    rows = (
-        await session.execute(
-            select(VehiclePass.severity, VehiclePass.inspected_at).where(
-                VehiclePass.train_pass_id == tp.id
-            )
-        )
-    ).all()
-    tp.severity = train_severity(r.severity for r in rows)
-    if all(r.inspected_at is not None for r in rows):
-        tp.status = ProcessingStatus.complete
-    elif tp.status in (ProcessingStatus.receiving, ProcessingStatus.queued):
-        tp.status = ProcessingStatus.inspecting
+    tp = await rollup_train(session, tp.id)
     await session.commit()
 
     return InspectionOutcome(
@@ -209,7 +185,48 @@ async def inspect_vehicle_pass(
         coverage_pct=vp.coverage_pct,
         views_expected=expected,
         views_inspected=inspected,
-        findings=len(findings),
+        findings=len(vp.findings),
         train_status=str(tp.status),
         train_severity=tp.severity,
     )
+
+
+def refresh_vehicle(vp: VehiclePass) -> None:
+    """Coverage, severity and summary from the vehicle's images and (final) findings.
+    Used after inspection and after every review (FR-REV-03). Needs images + findings loaded."""
+    expected = len(vp.images)
+    inspected = sum(img.quality_ok is True for img in vp.images)
+    findings = list(vp.findings)
+    vp.coverage_pct = round(100.0 * inspected / expected, 1) if expected else 0.0
+    vp.severity = vehicle_severity(
+        (effective_severity(f) for f in findings),
+        all_views_inspected=expected > 0 and inspected == expected,
+    )
+    vp.summary_en, vp.summary_hi = _summary(
+        sorted(findings, key=effective_severity, reverse=True), inspected, expected
+    )
+
+
+async def rollup_train(session: AsyncSession, train_pass_id: uuid.UUID) -> TrainPass:
+    """Train severity/status from its vehicles. Takes a row lock so concurrent vehicle jobs
+    and reviews serialise here, and the last one to commit sees every vehicle's result.
+    Call after flushing the vehicle's changes; the caller commits."""
+    tp = await session.scalar(
+        select(TrainPass)
+        .where(TrainPass.id == train_pass_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    rows = (
+        await session.execute(
+            select(VehiclePass.severity, VehiclePass.inspected_at).where(
+                VehiclePass.train_pass_id == train_pass_id
+            )
+        )
+    ).all()
+    tp.severity = train_severity(r.severity for r in rows)
+    if all(r.inspected_at is not None for r in rows):
+        tp.status = ProcessingStatus.complete
+    elif tp.status in (ProcessingStatus.receiving, ProcessingStatus.queued):
+        tp.status = ProcessingStatus.inspecting
+    return tp

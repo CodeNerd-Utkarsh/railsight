@@ -1,6 +1,48 @@
 {
   "components": {
     "schemas": {
+      "BboxIn": {
+        "properties": {
+          "h": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "H",
+            "type": "number"
+          },
+          "type": {
+            "const": "bbox",
+            "default": "bbox",
+            "title": "Type",
+            "type": "string"
+          },
+          "w": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "W",
+            "type": "number"
+          },
+          "x": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "title": "BboxIn",
+        "type": "object"
+      },
       "CompleteOut": {
         "properties": {
           "images_failed": {
@@ -305,6 +347,57 @@
         "title": "ImageOut",
         "type": "object"
       },
+      "MissedFindingIn": {
+        "properties": {
+          "component": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Component",
+            "type": "string"
+          },
+          "defect_type": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Defect Type",
+            "type": "string"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/BboxIn"
+          },
+          "image_id": {
+            "format": "uuid",
+            "title": "Image Id",
+            "type": "string"
+          },
+          "remarks": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remarks"
+          },
+          "severity": {
+            "maximum": 4.0,
+            "minimum": 2.0,
+            "title": "Severity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "image_id",
+          "component",
+          "defect_type",
+          "severity",
+          "geometry"
+        ],
+        "title": "MissedFindingIn",
+        "type": "object"
+      },
       "MvisSiteOut": {
         "properties": {
           "data_origin": {
@@ -407,6 +500,49 @@
         "title": "RegisterOut",
         "type": "object"
       },
+      "ReviewIn": {
+        "properties": {
+          "new_severity": {
+            "anyOf": [
+              {
+                "maximum": 4.0,
+                "minimum": 2.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Severity"
+          },
+          "remarks": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remarks"
+          },
+          "verdict": {
+            "enum": [
+              "confirmed",
+              "severity_changed",
+              "false_positive"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict"
+        ],
+        "title": "ReviewIn",
+        "type": "object"
+      },
       "ReviewOut": {
         "properties": {
           "created_at": {
@@ -430,6 +566,17 @@
             ],
             "title": "New Severity"
           },
+          "old_severity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Old Severity"
+          },
           "remarks": {
             "anyOf": [
               {
@@ -446,6 +593,10 @@
             "title": "Reviewer Id",
             "type": "string"
           },
+          "reviewer_name": {
+            "title": "Reviewer Name",
+            "type": "string"
+          },
           "verdict": {
             "title": "Verdict",
             "type": "string"
@@ -454,12 +605,55 @@
         "required": [
           "id",
           "reviewer_id",
+          "reviewer_name",
           "verdict",
+          "old_severity",
           "new_severity",
           "remarks",
           "created_at"
         ],
         "title": "ReviewOut",
+        "type": "object"
+      },
+      "ReviewResultOut": {
+        "properties": {
+          "final_severity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Severity"
+          },
+          "finding_id": {
+            "format": "uuid",
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "train_severity": {
+            "title": "Train Severity",
+            "type": "integer"
+          },
+          "vehicle_review_status": {
+            "title": "Vehicle Review Status",
+            "type": "string"
+          },
+          "vehicle_severity": {
+            "title": "Vehicle Severity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "finding_id",
+          "final_severity",
+          "vehicle_severity",
+          "vehicle_review_status",
+          "train_severity"
+        ],
+        "title": "ReviewResultOut",
         "type": "object"
       },
       "SystemInfo": {
@@ -798,6 +992,59 @@
           "url"
         ],
         "title": "UploadSlotOut",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "depot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depot"
+          },
+          "designation": {
+            "title": "Designation",
+            "type": "string"
+          },
+          "division_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Division Code"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "full_name",
+          "designation",
+          "role",
+          "division_code",
+          "depot"
+        ],
+        "title": "UserOut",
         "type": "object"
       },
       "ValidationError": {
@@ -1166,6 +1413,78 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/findings/{finding_id}/reviews": {
+      "post": {
+        "operationId": "post_review_api_v1_findings__finding_id__reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "finding_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Finding Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Phase 0 stand-in for authentication",
+            "in": "header",
+            "name": "x-user-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Phase 0 stand-in for authentication",
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Review",
+        "tags": [
+          "reviews"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "health_api_v1_health_get",
@@ -1414,6 +1733,32 @@
         ]
       }
     },
+    "/api/v1/users": {
+      "get": {
+        "description": "Phase 0: the people the UI can act as. Replaced by login in #14.",
+        "operationId": "list_users_api_v1_users_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserOut"
+                  },
+                  "title": "Response List Users Api V1 Users Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Users",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
     "/api/v1/vehicle-passes/{vehicle_pass_id}": {
       "get": {
         "operationId": "get_vehicle_pass_api_v1_vehicle_passes__vehicle_pass_id__get",
@@ -1454,6 +1799,78 @@
         "summary": "Get Vehicle Pass",
         "tags": [
           "vehicle passes"
+        ]
+      }
+    },
+    "/api/v1/vehicle-passes/{vehicle_pass_id}/findings": {
+      "post": {
+        "operationId": "post_missed_finding_api_v1_vehicle_passes__vehicle_pass_id__findings_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vehicle_pass_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Vehicle Pass Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Phase 0 stand-in for authentication",
+            "in": "header",
+            "name": "x-user-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Phase 0 stand-in for authentication",
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissedFindingIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Missed Finding",
+        "tags": [
+          "reviews"
         ]
       }
     },

@@ -130,9 +130,11 @@ class Review(Base, TimestampMixin):
     finding_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("finding.id"), index=True)
     reviewer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("app_user.id"))
     verdict: Mapped[ReviewVerdict] = mapped_column(enum_column(ReviewVerdict))
+    old_severity: Mapped[int | None] = mapped_column(Integer)
     new_severity: Mapped[int | None] = mapped_column(Integer)
     remarks: Mapped[str | None] = mapped_column(Text)
     field_photo_uri: Mapped[str | None] = mapped_column(String(500))
     data_origin: Mapped[str] = mapped_column(String(10), default="mock")
 
     finding: Mapped[Finding] = relationship(back_populates="reviews")
+    reviewer: Mapped["AppUser"] = relationship(lazy="joined")  # noqa: F821

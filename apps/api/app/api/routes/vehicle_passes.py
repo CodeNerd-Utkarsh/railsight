@@ -14,12 +14,25 @@ from app.api.schemas import (
     VehiclePassDetailOut,
 )
 from app.db.session import get_session
-from app.models import Finding, MvisSite, VehiclePass
+from app.models import Finding, MvisSite, Review, VehiclePass
 from app.models.enums import UploadStatus
 from app.services.inspection import effective_severity
 from app.storage import RawImageStore, get_raw_store
 
 router = APIRouter(tags=["vehicle passes"])
+
+
+def review_out(r: Review) -> ReviewOut:
+    return ReviewOut(
+        id=r.id,
+        reviewer_id=r.reviewer_id,
+        reviewer_name=r.reviewer.full_name if r.reviewer else "unknown",
+        verdict=r.verdict,
+        old_severity=r.old_severity,
+        new_severity=r.new_severity,
+        remarks=r.remarks,
+        created_at=r.created_at,
+    )
 
 
 @router.get("/vehicle-passes/{vehicle_pass_id}", response_model=VehiclePassDetailOut)
@@ -33,7 +46,9 @@ async def get_vehicle_pass(
         .where(VehiclePass.id == vehicle_pass_id)
         .options(
             selectinload(VehiclePass.images),
-            selectinload(VehiclePass.findings).selectinload(Finding.reviews),
+            selectinload(VehiclePass.findings)
+            .selectinload(Finding.reviews)
+            .selectinload(Review.reviewer),
             selectinload(VehiclePass.train_pass),
         )
     )
@@ -93,9 +108,7 @@ async def get_vehicle_pass(
             description_hi=f.description_hi,
             model_version=f.model_version,
             source=f.source,
-            reviews=[
-                ReviewOut.model_validate(r) for r in sorted(f.reviews, key=lambda r: r.created_at)
-            ],
+            reviews=[review_out(r) for r in sorted(f.reviews, key=lambda r: r.created_at)],
         )
         for f in sorted(vp.findings, key=lambda f: (-effective_severity(f), f.component))
     ]

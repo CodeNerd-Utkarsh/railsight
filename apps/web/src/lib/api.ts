@@ -14,6 +14,10 @@ export type VehicleInTrain = Schemas["VehicleInTrainOut"];
 export type VehiclePassDetail = Schemas["VehiclePassDetailOut"];
 export type Finding = Schemas["FindingOut"];
 export type CapturedImage = Schemas["ImageOut"];
+export type User = Schemas["UserOut"];
+export type ReviewIn = Schemas["ReviewIn"];
+export type MissedFindingIn = Schemas["MissedFindingIn"];
+export type ReviewResult = Schemas["ReviewResultOut"];
 
 type GetPath = {
   [P in keyof paths]: paths[P] extends { get: unknown } ? P : never;
@@ -45,6 +49,52 @@ async function get<P extends GetPath>(
   return res.json() as Promise<JsonOf<P>>;
 }
 
+type PostPath = {
+  [P in keyof paths]: paths[P] extends { post: unknown } ? P : never;
+}[keyof paths];
+type PostBody<P extends PostPath> = paths[P]["post"] extends {
+  requestBody: { content: { "application/json": infer B } };
+}
+  ? B
+  : never;
+type PostJson<P extends PostPath> = paths[P]["post"] extends {
+  responses: { 201: { content: { "application/json": infer T } } };
+}
+  ? T
+  : never;
+
+const USER_KEY = "railsight.userId";
+/** Phase 0 stand-in for login: the seeded user the UI acts as (sent as X-User-Id). */
+export const actingUser = {
+  get: () => localStorage.getItem(USER_KEY),
+  set: (id: string) => {
+    localStorage.setItem(USER_KEY, id);
+    window.dispatchEvent(new Event("railsight:user"));
+  },
+};
+
+async function post<P extends PostPath>(
+  route: Route<P>,
+  path: Record<string, string>,
+  body: PostBody<P>,
+): Promise<PostJson<P>> {
+  const url = (route as string).replace(/\{(\w+)\}/g, (_, k: string) =>
+    encodeURIComponent(path[k] ?? ""),
+  );
+  const user = actingUser.get();
+  const res = await fetch(`/api/v1${url}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(user ? { "X-User-Id": user } : {}) },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({}));
+    const msg = typeof detail.detail === "string" ? detail.detail : res.statusText;
+    throw new ApiError(res.status, msg);
+  }
+  return res.json() as Promise<PostJson<P>>;
+}
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -64,6 +114,19 @@ export const api = {
     get<"/api/v1/train-passes/{train_pass_id}">("/train-passes/{train_pass_id}", {
       path: { train_pass_id: id },
     }),
+  users: () => get<"/api/v1/users">("/users"),
+  reviewFinding: (findingId: string, body: ReviewIn) =>
+    post<"/api/v1/findings/{finding_id}/reviews">(
+      "/findings/{finding_id}/reviews",
+      { finding_id: findingId },
+      body,
+    ),
+  addMissedFinding: (vehiclePassId: string, body: MissedFindingIn) =>
+    post<"/api/v1/vehicle-passes/{vehicle_pass_id}/findings">(
+      "/vehicle-passes/{vehicle_pass_id}/findings",
+      { vehicle_pass_id: vehiclePassId },
+      body,
+    ),
   vehiclePass: (id: string) =>
     get<"/api/v1/vehicle-passes/{vehicle_pass_id}">("/vehicle-passes/{vehicle_pass_id}", {
       path: { vehicle_pass_id: id },
