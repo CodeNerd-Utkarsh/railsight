@@ -1,4 +1,4 @@
-"""Seed mock MASTER data only (zones, divisions, MVIS sites, users).
+"""Seed mock MASTER data only (zones, divisions, MVIS sites, users, vehicle master).
 
 Train passes are never seeded directly — they must arrive through the ingestion API via the
 train simulator, so mock data exercises the same path as live data (docs/project01.md §1.1).
@@ -6,11 +6,13 @@ All people below are fictional.
 """
 
 import asyncio
+import json
+from pathlib import Path
 
 from sqlalchemy.dialects.postgresql import insert
 
 from app.db.session import SessionLocal
-from app.models import AppUser, Division, MvisSite, Zone
+from app.models import AppUser, Division, MvisSite, Vehicle, Zone
 from app.models.enums import UserRole
 
 ZONES = [
@@ -51,6 +53,13 @@ SITES = [
         km_post="35/1",
     ),
 ]
+RAKES_DIR = Path(__file__).resolve().parents[3] / "packages" / "mock-data" / "rakes"
+
+
+def load_rakes() -> list[dict]:
+    return [json.loads(p.read_text()) for p in sorted(RAKES_DIR.glob("*.json"))]
+
+
 USERS = [
     dict(
         full_name="Asha Verma",
@@ -109,7 +118,27 @@ async def seed() -> None:
             await s.execute(
                 insert(AppUser).values(**u, data_origin="mock").on_conflict_do_nothing()
             )
+        vehicles = 0
+        for rake in load_rakes():
+            for v in rake["stock"]:
+                row = {
+                    k: v[k]
+                    for k in (
+                        "vehicle_no",
+                        "stock_type",
+                        "type_code",
+                        "bogie_type",
+                        "owning_railway",
+                        "base_depot",
+                        "rfid_epc",
+                    )
+                }
+                await s.execute(
+                    insert(Vehicle).values(**row, data_origin="mock").on_conflict_do_nothing()
+                )
+                vehicles += 1
         await s.commit()
+    print(f"Seeded {vehicles} vehicles from {RAKES_DIR.name}/")
     print(
         f"Seeded {len(ZONES)} zones, {len(DIVISIONS)} divisions, {len(SITES)} MVIS sites, {len(USERS)} users"
     )

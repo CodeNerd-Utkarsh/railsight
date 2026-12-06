@@ -1,0 +1,597 @@
+{
+  "rake_id": "BOXNHL-01",
+  "description": "Synthetic 58-wagon BOXNHL coal rake + WAG-9 (fictional numbers)",
+  "default_train_no": null,
+  "stock": [
+    {
+      "position": 1,
+      "vehicle_no": "41062",
+      "stock_type": "LOCO",
+      "type_code": "WAG-9",
+      "bogie_type": "Co-Co",
+      "owning_railway": "NR",
+      "base_depot": "GZB ELS (simulated)",
+      "rfid_epc": "E28011B248C75EEA43F7FDE1"
+    },
+    {
+      "position": 2,
+      "vehicle_no": "10032221182",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801181936264E9C667B635"
+    },
+    {
+      "position": 3,
+      "vehicle_no": "10161629354",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801140CD4A375CEA2A2AD3"
+    },
+    {
+      "position": 4,
+      "vehicle_no": "10081658823",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011A9F6466745F167B5B2"
+    },
+    {
+      "position": 5,
+      "vehicle_no": "10082182334",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801113BD33B91A8F929E14"
+    },
+    {
+      "position": 6,
+      "vehicle_no": "10081713188",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801110454E782B252A6B62"
+    },
+    {
+      "position": 7,
+      "vehicle_no": "10011714261",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280116D8BDF260DDB564565"
+    },
+    {
+      "position": 8,
+      "vehicle_no": "10011942725",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280118965D9A89A71C88539"
+    },
+    {
+      "position": 9,
+      "vehicle_no": "10012263409",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801167E58187786997AD5D"
+    },
+    {
+      "position": 10,
+      "vehicle_no": "10081668372",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280112CF3E8DFC2B318E999"
+    },
+    {
+      "position": 11,
+      "vehicle_no": "10011533213",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011D076BE9ECE90D29BC3"
+    },
+    {
+      "position": 12,
+      "vehicle_no": "10011632817",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280115F2C3179500208B211"
+    },
+    {
+      "position": 13,
+      "vehicle_no": "10012282523",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011F5DB5CC98D958E6AF2"
+    },
+    {
+      "position": 14,
+      "vehicle_no": "10031777734",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011F479BA20B0694B2815"
+    },
+    {
+      "position": 15,
+      "vehicle_no": "10032165318",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011F285CA9B7ADBBC35FA"
+    },
+    {
+      "position": 16,
+      "vehicle_no": "10081640187",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011A8976B500B6E23FAEA"
+    },
+    {
+      "position": 17,
+      "vehicle_no": "10081871314",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280112939A86B769B3C8044"
+    },
+    {
+      "position": 18,
+      "vehicle_no": "10161811568",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280119C494CC150950D5D9F"
+    },
+    {
+      "position": 19,
+      "vehicle_no": "10032272849",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280119322ACC60976141839"
+    },
+    {
+      "position": 20,
+      "vehicle_no": "10162179469",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280113A7A1B213E59A86396"
+    },
+    {
+      "position": 21,
+      "vehicle_no": "10032494722",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280117DDC01837607AD1DEA"
+    },
+    {
+      "position": 22,
+      "vehicle_no": "10161730074",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280118ACB4257EEA4E3F3F2"
+    },
+    {
+      "position": 23,
+      "vehicle_no": "10012444723",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801112B502CFB617600CFA"
+    },
+    {
+      "position": 24,
+      "vehicle_no": "10082310416",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011F43296A4525A0FD5B3"
+    },
+    {
+      "position": 25,
+      "vehicle_no": "10012110765",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011EC9FA0D4FE7289967A"
+    },
+    {
+      "position": 26,
+      "vehicle_no": "10162293097",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011C7EE32C9B25E5A60A5"
+    },
+    {
+      "position": 27,
+      "vehicle_no": "10082170645",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011891E24FE8BA528528C"
+    },
+    {
+      "position": 28,
+      "vehicle_no": "10012070908",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011119AD16335E5EFF2AC"
+    },
+    {
+      "position": 29,
+      "vehicle_no": "10061998147",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011E4C1362B352E0D3EBF"
+    },
+    {
+      "position": 30,
+      "vehicle_no": "10162097701",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280118D2519AB4D5CC9681D"
+    },
+    {
+      "position": 31,
+      "vehicle_no": "10162088334",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801143483A399A279DEFCC"
+    },
+    {
+      "position": 32,
+      "vehicle_no": "10082488009",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280111FB318CAEF9A21D26C"
+    },
+    {
+      "position": 33,
+      "vehicle_no": "10012335229",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011BDAE2BDE0A0FC9696B"
+    },
+    {
+      "position": 34,
+      "vehicle_no": "10081595784",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280116D65ADFE4CD3EED978"
+    },
+    {
+      "position": 35,
+      "vehicle_no": "10162388755",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801180FC5B021203967A2C"
+    },
+    {
+      "position": 36,
+      "vehicle_no": "10081828530",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801131BE2728644C55C2E0"
+    },
+    {
+      "position": 37,
+      "vehicle_no": "10161620580",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280118372D8FB175C192AD1"
+    },
+    {
+      "position": 38,
+      "vehicle_no": "10061628891",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011308E6681C0C08C8D9A"
+    },
+    {
+      "position": 39,
+      "vehicle_no": "10061832229",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011F8B1AD4BC197F1F431"
+    },
+    {
+      "position": 40,
+      "vehicle_no": "10031936049",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011B37A869AC763DC7911"
+    },
+    {
+      "position": 41,
+      "vehicle_no": "10162442624",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801183E738A843078E2513"
+    },
+    {
+      "position": 42,
+      "vehicle_no": "10061531085",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280112494E0378CCFBAE231"
+    },
+    {
+      "position": 43,
+      "vehicle_no": "10012461331",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011B57430E66398AA54B6"
+    },
+    {
+      "position": 44,
+      "vehicle_no": "10081889616",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801150F684E51D484B1612"
+    },
+    {
+      "position": 45,
+      "vehicle_no": "10082430169",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280116D4A403FA29640401C"
+    },
+    {
+      "position": 46,
+      "vehicle_no": "10062349672",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280115930824FC4B98D15FB"
+    },
+    {
+      "position": 47,
+      "vehicle_no": "10081512064",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "08",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011751BE3F9F07DD82940"
+    },
+    {
+      "position": 48,
+      "vehicle_no": "10032218960",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011A0B07242DD8F0E9376"
+    },
+    {
+      "position": 49,
+      "vehicle_no": "10032052595",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011874BC0AD824F28F478"
+    },
+    {
+      "position": 50,
+      "vehicle_no": "10061794480",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280110C9CD1FBCDF6C4EE0D"
+    },
+    {
+      "position": 51,
+      "vehicle_no": "10011962730",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801109B56386DCBD7414F0"
+    },
+    {
+      "position": 52,
+      "vehicle_no": "10061629928",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E2801165452652D0950840BF"
+    },
+    {
+      "position": 53,
+      "vehicle_no": "10062429947",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "06",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011431BC13665AF72C57E"
+    },
+    {
+      "position": 54,
+      "vehicle_no": "10011660988",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280114D1EB24CCF752CA787"
+    },
+    {
+      "position": 55,
+      "vehicle_no": "10032345291",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280119F72BD2CE38BF992E3"
+    },
+    {
+      "position": 56,
+      "vehicle_no": "10012057466",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011639B59915110129863"
+    },
+    {
+      "position": 57,
+      "vehicle_no": "10162072975",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "16",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011D1DCB796C2154AF3C0"
+    },
+    {
+      "position": 58,
+      "vehicle_no": "10011663866",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "01",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E28011BDA4717D8EAB993D48"
+    },
+    {
+      "position": 59,
+      "vehicle_no": "10031619676",
+      "stock_type": "WAGON",
+      "type_code": "BOXNHL",
+      "bogie_type": "CASNUB 22HS",
+      "owning_railway": "03",
+      "base_depot": "TKD ROH depot (simulated)",
+      "rfid_epc": "E280110E9DB2DF5437553088"
+    }
+  ]
+}

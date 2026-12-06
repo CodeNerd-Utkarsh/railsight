@@ -1,0 +1,237 @@
+{
+  "rake_id": "LHB-RAJ-01",
+  "description": "Synthetic 22-coach LHB Rajdhani-style rake + WAP-7 (fictional numbers)",
+  "default_train_no": "12301",
+  "stock": [
+    {
+      "position": 1,
+      "vehicle_no": "30251",
+      "stock_type": "LOCO",
+      "type_code": "WAP-7",
+      "bogie_type": "Co-Co",
+      "owning_railway": "ER",
+      "base_depot": "HWH ELS (simulated)",
+      "rfid_epc": "E2801105009AC19BAEB46B07"
+    },
+    {
+      "position": 2,
+      "vehicle_no": "232141",
+      "stock_type": "LHB",
+      "type_code": "LWLRRM",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280111AE8A0053E73F04DF2"
+    },
+    {
+      "position": 3,
+      "vehicle_no": "216210",
+      "stock_type": "LHB",
+      "type_code": "LWFAC",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280117CC0A9B08D8815C53B"
+    },
+    {
+      "position": 4,
+      "vehicle_no": "236705",
+      "stock_type": "LHB",
+      "type_code": "LWACCW",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280116C19528145FF6341BC"
+    },
+    {
+      "position": 5,
+      "vehicle_no": "225017",
+      "stock_type": "LHB",
+      "type_code": "LWACCW",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280111F8457FCEE120C2A55"
+    },
+    {
+      "position": 6,
+      "vehicle_no": "198442",
+      "stock_type": "LHB",
+      "type_code": "LWACCW",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011542BF1AB7C53BF3162"
+    },
+    {
+      "position": 7,
+      "vehicle_no": "211963",
+      "stock_type": "LHB",
+      "type_code": "LWACCW",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011506ADB5E7B6691A16A"
+    },
+    {
+      "position": 8,
+      "vehicle_no": "229188",
+      "stock_type": "LHB",
+      "type_code": "LWCBAC",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280113475D13B07EE570782"
+    },
+    {
+      "position": 9,
+      "vehicle_no": "213480",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011CE4DCAE9C0E144B32A"
+    },
+    {
+      "position": 10,
+      "vehicle_no": "229316",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011E90F0D38F86408C1C5"
+    },
+    {
+      "position": 11,
+      "vehicle_no": "217522",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011B949DE918486850FF7"
+    },
+    {
+      "position": 12,
+      "vehicle_no": "204329",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011FA5F9F759FD8226771"
+    },
+    {
+      "position": 13,
+      "vehicle_no": "202245",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280113F7C1BA76F78F59F90"
+    },
+    {
+      "position": 14,
+      "vehicle_no": "213222",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011578E0BC34ADE5395E2"
+    },
+    {
+      "position": 15,
+      "vehicle_no": "226789",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280110FFEF0E84242ACCB13"
+    },
+    {
+      "position": 16,
+      "vehicle_no": "231026",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280118C97EE2DD916CC15D3"
+    },
+    {
+      "position": 17,
+      "vehicle_no": "221379",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011DF4EAB1B8C6FF01F42"
+    },
+    {
+      "position": 18,
+      "vehicle_no": "204037",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011001FB9193F4C3AD93F"
+    },
+    {
+      "position": 19,
+      "vehicle_no": "235381",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280113826B519842201BC9B"
+    },
+    {
+      "position": 20,
+      "vehicle_no": "239419",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011D057CF243E12ED8A7F"
+    },
+    {
+      "position": 21,
+      "vehicle_no": "239908",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011DD329615047F143B7F"
+    },
+    {
+      "position": 22,
+      "vehicle_no": "205823",
+      "stock_type": "LHB",
+      "type_code": "LWACCN",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E280113A525FFA75CFF08085"
+    },
+    {
+      "position": 23,
+      "vehicle_no": "232188",
+      "stock_type": "LHB",
+      "type_code": "LWLRRM",
+      "bogie_type": "FIAT",
+      "owning_railway": "ER",
+      "base_depot": "HWH Coaching Depot (simulated)",
+      "rfid_epc": "E28011F83E2A70B50DA08DAF"
+    }
+  ]
+}
