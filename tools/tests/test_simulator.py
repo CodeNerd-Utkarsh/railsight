@@ -60,3 +60,27 @@ def test_severity_mix_is_mostly_fine():
     plans = plan_train(load_rake("boxnhl"), seed=99, ensure_critical=False)
     fine = sum(p.expected_severity == 1 for p in plans)
     assert fine / len(plans) > 0.6
+
+
+INFERENCE = Draft202012Validator(
+    json.loads(
+        (REPO_ROOT / "packages/contracts/schemas/inference-result.v1.schema.json").read_text()
+    )
+)
+
+
+def test_embedded_ground_truth_is_a_valid_inference_result():
+    """FixtureInference turns the PNG chunk into inference-result.v1; it must validate."""
+    sim = build_pass("lhb", "MVIS-NR-DLI-01", seed=4, captured_at=WHEN, defect_scale=10)
+    n = 0
+    for png in sim.images.values():
+        fx = read_fixture(png)
+        INFERENCE.validate(
+            {
+                "model_version": "mock-fixture-v1",
+                "quality_ok": fx["quality_ok"],
+                "findings": fx["findings"],
+            }
+        )
+        n += len(fx["findings"])
+    assert n > 0

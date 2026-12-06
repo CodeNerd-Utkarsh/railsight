@@ -32,6 +32,7 @@ make install     # API + web dependencies
 make migrate     # create schema
 make seed        # mock master data: zones, divisions, MVIS sites, users (fictional)
 make api         # http://localhost:8000/docs
+make worker      # inspection worker: mock AI findings + severity roll-up
 make web         # http://localhost:5173
 make simulate    # send a mock LHB rake through the ingestion API (RAKE=boxnhl for freight)
 ```
@@ -40,7 +41,7 @@ make simulate    # send a mock LHB rake through the ingestion API (RAKE=boxnhl f
 
 ## Roadmap
 
-See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅ · M1 First simulated train ✅**. Next: **M2 · Findings & review loop** (inspection worker, rake strip, image viewer, reviews).
+See [`docs/plan.md`](docs/plan.md). **M0 Skeleton ✅ · M1 First simulated train ✅**. In progress: **M2 · Findings & review loop**. Inspection worker (#6) done; next are the rake strip, image viewer and reviews.
 
 ## Disclaimer
 
