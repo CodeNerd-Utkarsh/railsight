@@ -34,10 +34,15 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://railsight:railsight@localhost:5432/railsight"
     redis_url: str = "redis://localhost:6379/0"
-    s3_endpoint_url: str = "http://localhost:8333"
+    s3_endpoint_url: str | None = "http://localhost:8333"  # None = real AWS S3
     s3_access_key: str = "railsight"
     s3_secret_key: str = "railsight-dev-secret"
     s3_bucket_raw: str = "railsight-raw"
+    s3_region: str = "ap-south-1"
+    # Endpoint embedded in presigned URLs handed to MVIS sites / simulator (if different from
+    # the endpoint the API itself uses, e.g. inside docker). Defaults to s3_endpoint_url.
+    s3_public_endpoint_url: str | None = None
+    presign_ttl_seconds: int = 3600
     cors_origins: str = "http://localhost:5173"  # comma-separated
 
     def cors_origin_list(self) -> list[str]:
