@@ -106,6 +106,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/train-passes/{train_pass_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Train Pass */
+        get: operations["get_train_pass_api_v1_train_passes__train_pass_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/zones": {
         parameters: {
             query?: never;
@@ -219,6 +236,55 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** TrainPassDetailOut */
+        TrainPassDetailOut: {
+            /** Avg Speed Kmph */
+            avg_speed_kmph: number | null;
+            /** Axle Count */
+            axle_count: number | null;
+            /** Completed Upload At */
+            completed_upload_at: string | null;
+            /**
+             * Data Origin
+             * @enum {string}
+             */
+            data_origin: "mock" | "live";
+            /** Direction */
+            direction: string | null;
+            /** External Ref */
+            external_ref: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Severity */
+            severity: number;
+            /** Severity Counts */
+            severity_counts: {
+                [key: string]: number;
+            };
+            /** Site Id */
+            site_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Station Code */
+            station_code: string;
+            /** Station Name */
+            station_name: string;
+            status: components["schemas"]["ProcessingStatus"];
+            /** Train No */
+            train_no: string | null;
+            /** Vehicle Count */
+            vehicle_count: number | null;
+            /** Vehicles */
+            vehicles: components["schemas"]["VehicleInTrainOut"][];
+            /** Vehicles Inspected */
+            vehicles_inspected: number;
+        };
         /** TrainPassOut */
         TrainPassOut: {
             /** Avg Speed Kmph */
@@ -282,6 +348,45 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /**
+         * VehicleInTrainOut
+         * @description One block of the rake strip.
+         */
+        VehicleInTrainOut: {
+            /** Coverage Pct */
+            coverage_pct: number | null;
+            /** Findings */
+            findings: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Id Flag */
+            id_flag: ("unidentified" | "invalid_number" | "sources_disagree") | null;
+            /** Id Resolved By */
+            id_resolved_by: string | null;
+            /** Images */
+            images: number;
+            /** Inspected */
+            inspected: boolean;
+            /** Position */
+            position: number;
+            /** Review Status */
+            review_status: string;
+            /** Severity */
+            severity: number;
+            /** Stock Type */
+            stock_type: string | null;
+            /** Summary En */
+            summary_en: string | null;
+            /** Summary Hi */
+            summary_hi: string | null;
+            /** Type Code */
+            type_code: string | null;
+            /** Vehicle No */
+            vehicle_no: string | null;
         };
         /** ZoneOut */
         ZoneOut: {
@@ -450,6 +555,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrainPassOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_train_pass_api_v1_train_passes__train_pass_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                train_pass_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainPassDetailOut"];
                 };
             };
             /** @description Validation Error */

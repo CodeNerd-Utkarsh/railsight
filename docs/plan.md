@@ -17,7 +17,7 @@ This plan says **in what order** we build RailSight, **what "done" means**, and 
 |---|---|---|---|---|
 | **0 – Foundations** (mock mode) | **M0 · Skeleton** | Monorepo runs locally: UI ↔ API ↔ Postgres. Infra in compose. CI green. Spec + plan written | #1, #12 | ✅ Done |
 | | **M1 · First simulated train** | `make simulate RAKE=lhb` → a 22-coach LHB rake appears in *Train passes* with real uploaded synthetic images in S3 storage | #3, #2, #7, #4, #5 | ✅ Done |
-| | **M2 · Findings & review loop** | Mock AI findings with overlays. Rake strip by severity. Engineer can confirm/correct/add findings and severities update. E2E + 600-axle load test pass → **Phase 0 exit** | #6 ✅, #11 ✅, #8, #9, #10, #13 | 🚧 In progress |
+| | **M2 · Findings & review loop** | Mock AI findings with overlays. Rake strip by severity. Engineer can confirm/correct/add findings and severities update. E2E + 600-axle load test pass → **Phase 0 exit** | #6 ✅, #11 ✅, #8 ✅, #9, #10, #13 | 🚧 In progress |
 | **1 – Operational workflow** | **M3 · Operational workflow** | Login + RBAC, critical alerts with ack/escalation, review queue by ETA, live updates, Hindi/PWA, audit log → **pilot-ready demo** | #14–#19 | Planned |
 | **2 – Intelligence** | M4 *(to be issued)* | Comparison with previous passes, wear trends, configurable rule engine, analytics, active-learning export | — | Backlog |
 | **3 – Live readiness** | M5 *(to be issued)* | Live adapter implementations behind contract tests, India-region deployment, security hardening, first real MVIS integration | — | Backlog |
@@ -67,7 +67,7 @@ flowchart LR
 |---|---|---|---|---|
 | **#6** ✅ | Inspection pipeline worker | FR-INS-01…06, NFR-01, NFR-05 | `app/worker.py` + `app/services/inspection.py` (ARQ, `make worker`): per-vehicle job → `InferenceProvider` (fixture) → `DescriptionProvider` (templates EN/HI) → severity roll-up (vehicle/train) → status `complete`; retry-safe; `inference-result.v1` schema + contract test | 2 d |
 | **#11** ✅ | Typed API client | NFR-09 | `openapi-typescript` generation script, generated types committed, CI drift check | 0.5 d |
-| **#8** | Train pass detail / rake strip | FR-UI-04 | `GET /train-passes/{id}`; `/train-passes/:id` page with severity-coloured strip, coverage, consist status | 1 d |
+| **#8** ✅ | Train pass detail / rake strip | FR-UI-04 | `GET /train-passes/{id}`; `/train-passes/:id` page with severity-coloured strip, coverage, consist status | 1 d |
 | **#9** | Vehicle inspection viewer | FR-UI-05 | `GET /vehicle-passes/{id}` with presigned image URLs; OpenSeadragon viewer, SVG overlays by severity, findings panel EN/HI toggle | 2 d |
 | **#10** | Review actions | FR-REV-01…03 | `POST /findings/{id}/reviews`, `POST /vehicle-passes/{id}/findings`; append-only reviews; final-severity roll-up; UI buttons + draw-box for missed defects | 2 d |
 | **#13** | E2E + load tests | NFR-01, NFR-03, NFR-05 | Playwright happy path in CI (compose services); 600-axle BOXNHL load script with timing report; invariant tests | 1.5 d |
@@ -156,6 +156,7 @@ docs/           spec.md · plan.md · project01.md · adr/ (decision records)
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | #8 rake strip: `GET /train-passes/{id}`; `/train-passes/:id` page with severity strip, critical banner, EN/HI vehicle panel, ID flags, attention filter; polls until complete |
 | 2026-12-06 | #11 typed client: `make api-types` writes `packages/contracts/openapi.json` and `apps/web/src/lib/api-types.ts`; CI fails on drift in either |
 | 2026-12-06 | #6 inspection worker: fixture inference read from PNG chunks in S3, severity rules, EN/HI template descriptions, vehicle/train roll-up, retry-safe re-runs, `inference-result.v1` contract. Live: 59-wagon BOXNHL inspected in ~4 s; results match simulator ground truth |
 | 2026-12-06 | M1 done: storage (#3), ingestion (#2), vehicle numbers (#7), synthetic images (#4), simulator (#5). Live demo: LHB 115 images + BOXNHL 295 images ingested and verified; 82/82 vehicles identified |

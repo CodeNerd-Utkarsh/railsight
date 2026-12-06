@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
+import { Link } from "react-router";
+
 import { SeverityBadge } from "../components/SeverityBadge";
 import { api } from "../lib/api";
 
@@ -7,6 +9,8 @@ export function TrainPassesPage() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["train-passes"],
     queryFn: () => api.trainPasses(),
+    refetchInterval: (q) =>
+      q.state.data?.some((t) => t.status !== "complete" && t.status !== "failed") ? 3000 : false,
   });
 
   return (
@@ -18,7 +22,7 @@ export function TrainPassesPage() {
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <p className="font-medium">No trains inspected yet</p>
           <p className="mt-1 text-sm text-slate-500">
-            Train passes arrive through the ingestion API — run the train simulator (coming next)
+            Train passes arrive through the ingestion API — run <code>make simulate</code>
             to send a mock LHB or BOXNHL rake.
           </p>
         </div>
@@ -39,7 +43,11 @@ export function TrainPassesPage() {
             {data.map((t) => (
               <tr key={t.id} className="border-t border-slate-100">
                 <td className="px-4 py-2">{new Date(t.started_at).toLocaleString("en-IN")}</td>
-                <td className="px-4 py-2 font-mono">{t.train_no ?? "—"}</td>
+                <td className="px-4 py-2 font-mono">
+                  <Link to={`/train-passes/${t.id}`} className="text-sky-700 hover:underline">
+                    {t.train_no ?? t.external_ref}
+                  </Link>
+                </td>
                 <td className="px-4 py-2 font-mono">{t.site_id}</td>
                 <td className="px-4 py-2">{t.vehicle_count ?? "—"}</td>
                 <td className="px-4 py-2">{t.status}</td>

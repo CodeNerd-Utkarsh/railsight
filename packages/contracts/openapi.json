@@ -221,6 +221,158 @@
         "title": "SystemInfo",
         "type": "object"
       },
+      "TrainPassDetailOut": {
+        "properties": {
+          "avg_speed_kmph": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Speed Kmph"
+          },
+          "axle_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Axle Count"
+          },
+          "completed_upload_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed Upload At"
+          },
+          "data_origin": {
+            "enum": [
+              "mock",
+              "live"
+            ],
+            "title": "Data Origin",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "external_ref": {
+            "title": "External Ref",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          },
+          "severity_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Severity Counts",
+            "type": "object"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "station_code": {
+            "title": "Station Code",
+            "type": "string"
+          },
+          "station_name": {
+            "title": "Station Name",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProcessingStatus"
+          },
+          "train_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train No"
+          },
+          "vehicle_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Count"
+          },
+          "vehicles": {
+            "items": {
+              "$ref": "#/components/schemas/VehicleInTrainOut"
+            },
+            "title": "Vehicles",
+            "type": "array"
+          },
+          "vehicles_inspected": {
+            "title": "Vehicles Inspected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "external_ref",
+          "site_id",
+          "train_no",
+          "direction",
+          "started_at",
+          "avg_speed_kmph",
+          "axle_count",
+          "vehicle_count",
+          "severity",
+          "status",
+          "data_origin",
+          "station_code",
+          "station_name",
+          "completed_upload_at",
+          "vehicles_inspected",
+          "severity_counts",
+          "vehicles"
+        ],
+        "title": "TrainPassDetailOut",
+        "type": "object"
+      },
       "TrainPassOut": {
         "properties": {
           "avg_speed_kmph": {
@@ -401,6 +553,152 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VehicleInTrainOut": {
+        "description": "One block of the rake strip.",
+        "properties": {
+          "coverage_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverage Pct"
+          },
+          "findings": {
+            "title": "Findings",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "id_flag": {
+            "anyOf": [
+              {
+                "enum": [
+                  "unidentified",
+                  "invalid_number",
+                  "sources_disagree"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Flag"
+          },
+          "id_resolved_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Resolved By"
+          },
+          "images": {
+            "title": "Images",
+            "type": "integer"
+          },
+          "inspected": {
+            "title": "Inspected",
+            "type": "boolean"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          },
+          "stock_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Type"
+          },
+          "summary_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary En"
+          },
+          "summary_hi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Hi"
+          },
+          "type_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type Code"
+          },
+          "vehicle_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle No"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "vehicle_no",
+          "stock_type",
+          "type_code",
+          "severity",
+          "coverage_pct",
+          "summary_en",
+          "summary_hi",
+          "review_status",
+          "inspected",
+          "findings",
+          "images",
+          "id_resolved_by",
+          "id_flag"
+        ],
+        "title": "VehicleInTrainOut",
         "type": "object"
       },
       "ZoneOut": {
@@ -632,6 +930,49 @@
         "summary": "List Train Passes",
         "tags": [
           "catalog"
+        ]
+      }
+    },
+    "/api/v1/train-passes/{train_pass_id}": {
+      "get": {
+        "operationId": "get_train_pass_api_v1_train_passes__train_pass_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "train_pass_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Train Pass Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainPassDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Train Pass",
+        "tags": [
+          "train passes"
         ]
       }
     },

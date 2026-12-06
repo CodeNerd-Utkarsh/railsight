@@ -54,3 +54,32 @@ class TrainPassOut(ORM):
     severity: int
     status: ProcessingStatus
     data_origin: DataOrigin
+
+
+class VehicleInTrainOut(BaseModel):
+    """One block of the rake strip."""
+
+    id: UUID
+    position: int
+    vehicle_no: str | None
+    stock_type: str | None
+    type_code: str | None
+    severity: int
+    coverage_pct: float | None
+    summary_en: str | None
+    summary_hi: str | None
+    review_status: str
+    inspected: bool
+    findings: int
+    images: int
+    id_resolved_by: str | None
+    id_flag: Literal["unidentified", "invalid_number", "sources_disagree"] | None
+
+
+class TrainPassDetailOut(TrainPassOut):
+    station_code: str
+    station_name: str
+    completed_upload_at: datetime | None
+    vehicles_inspected: int
+    severity_counts: dict[str, int]  # "0".."4" → vehicles
+    vehicles: list[VehicleInTrainOut]
