@@ -107,7 +107,7 @@ flowchart TD
     HUM -- no --> AISEV["Final severity = AI severity"]
     FINAL --> VEH
     AISEV --> VEH
-    NI --> VEH{"Vehicle roll-up"}
+    NI --> VEH["Vehicle roll-up"]
     VEH --> R1["max of findings"]
     R1 --> R2{"Any view not inspected<br/>and max below 3?"}
     R2 -- yes --> V0["⬜ 0 · Not inspected<br/>(never shown as Fine)"]
