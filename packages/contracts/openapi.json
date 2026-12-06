@@ -1,0 +1,664 @@
+{
+  "components": {
+    "schemas": {
+      "CompleteOut": {
+        "properties": {
+          "images_failed": {
+            "title": "Images Failed",
+            "type": "integer"
+          },
+          "images_missing": {
+            "title": "Images Missing",
+            "type": "integer"
+          },
+          "images_verified": {
+            "title": "Images Verified",
+            "type": "integer"
+          },
+          "jobs_enqueued": {
+            "title": "Jobs Enqueued",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "train_pass_id": {
+            "format": "uuid",
+            "title": "Train Pass Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "train_pass_id",
+          "status",
+          "images_verified",
+          "images_failed",
+          "images_missing",
+          "jobs_enqueued"
+        ],
+        "title": "CompleteOut",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthOut": {
+        "properties": {
+          "database": {
+            "title": "Database",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "database"
+        ],
+        "title": "HealthOut",
+        "type": "object"
+      },
+      "MvisSiteOut": {
+        "properties": {
+          "data_origin": {
+            "enum": [
+              "mock",
+              "live"
+            ],
+            "title": "Data Origin",
+            "type": "string"
+          },
+          "division_code": {
+            "title": "Division Code",
+            "type": "string"
+          },
+          "health_status": {
+            "title": "Health Status",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section"
+          },
+          "station_code": {
+            "title": "Station Code",
+            "type": "string"
+          },
+          "station_name": {
+            "title": "Station Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "station_code",
+          "station_name",
+          "division_code",
+          "section",
+          "health_status",
+          "data_origin"
+        ],
+        "title": "MvisSiteOut",
+        "type": "object"
+      },
+      "ProcessingStatus": {
+        "enum": [
+          "receiving",
+          "queued",
+          "inspecting",
+          "complete",
+          "failed"
+        ],
+        "title": "ProcessingStatus",
+        "type": "string"
+      },
+      "RegisterOut": {
+        "properties": {
+          "created": {
+            "title": "Created",
+            "type": "boolean"
+          },
+          "external_ref": {
+            "title": "External Ref",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "train_pass_id": {
+            "format": "uuid",
+            "title": "Train Pass Id",
+            "type": "string"
+          },
+          "uploads": {
+            "items": {
+              "$ref": "#/components/schemas/UploadSlotOut"
+            },
+            "title": "Uploads",
+            "type": "array"
+          }
+        },
+        "required": [
+          "train_pass_id",
+          "external_ref",
+          "status",
+          "created",
+          "uploads"
+        ],
+        "title": "RegisterOut",
+        "type": "object"
+      },
+      "SystemInfo": {
+        "properties": {
+          "adapters": {
+            "additionalProperties": {
+              "enum": [
+                "mock",
+                "live"
+              ],
+              "type": "string"
+            },
+            "title": "Adapters",
+            "type": "object"
+          },
+          "app": {
+            "title": "App",
+            "type": "string"
+          },
+          "data_origin": {
+            "enum": [
+              "mock",
+              "live"
+            ],
+            "title": "Data Origin",
+            "type": "string"
+          },
+          "env": {
+            "title": "Env",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "app",
+          "version",
+          "env",
+          "data_origin",
+          "adapters"
+        ],
+        "title": "SystemInfo",
+        "type": "object"
+      },
+      "TrainPassOut": {
+        "properties": {
+          "avg_speed_kmph": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Speed Kmph"
+          },
+          "axle_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Axle Count"
+          },
+          "data_origin": {
+            "enum": [
+              "mock",
+              "live"
+            ],
+            "title": "Data Origin",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "external_ref": {
+            "title": "External Ref",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProcessingStatus"
+          },
+          "train_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train No"
+          },
+          "vehicle_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Count"
+          }
+        },
+        "required": [
+          "id",
+          "external_ref",
+          "site_id",
+          "train_no",
+          "direction",
+          "started_at",
+          "avg_speed_kmph",
+          "axle_count",
+          "vehicle_count",
+          "severity",
+          "status",
+          "data_origin"
+        ],
+        "title": "TrainPassOut",
+        "type": "object"
+      },
+      "UploadSlotOut": {
+        "properties": {
+          "content_type": {
+            "title": "Content Type",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "image_id": {
+            "format": "uuid",
+            "title": "Image Id",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_id",
+          "position",
+          "file_name",
+          "content_type",
+          "url"
+        ],
+        "title": "UploadSlotOut",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "ZoneOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "ZoneOut",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "AI visual rail inspection platform for Indian Railways (mock-first).",
+    "title": "RailSight API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/ingest/train-passes": {
+      "post": {
+        "operationId": "register_api_v1_ingest_train_passes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "description": "MVIS manifest, see manifest.v1.schema.json",
+                "title": "Manifest",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Already registered (idempotent re-send)"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/v1/ingest/train-passes/{train_pass_id}/complete": {
+      "post": {
+        "operationId": "complete_api_v1_ingest_train_passes__train_pass_id__complete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "train_pass_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Train Pass Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompleteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/v1/sites": {
+      "get": {
+        "operationId": "list_sites_api_v1_sites_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MvisSiteOut"
+                  },
+                  "title": "Response List Sites Api V1 Sites Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Sites",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/system/info": {
+      "get": {
+        "operationId": "system_info_api_v1_system_info_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "System Info",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/train-passes": {
+      "get": {
+        "operationId": "list_train_passes_api_v1_train_passes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrainPassOut"
+                  },
+                  "title": "Response List Train Passes Api V1 Train Passes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Train Passes",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/zones": {
+      "get": {
+        "operationId": "list_zones_api_v1_zones_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ZoneOut"
+                  },
+                  "title": "Response List Zones Api V1 Zones Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Zones",
+        "tags": [
+          "catalog"
+        ]
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@ export function OverviewPage() {
   const health = useQuery({ queryKey: ["health"], queryFn: api.health, refetchInterval: 15_000 });
   const info = useQuery({ queryKey: ["system-info"], queryFn: api.systemInfo });
   const sites = useQuery({ queryKey: ["sites"], queryFn: api.sites });
-  const passes = useQuery({ queryKey: ["train-passes"], queryFn: api.trainPasses });
+  const passes = useQuery({ queryKey: ["train-passes"], queryFn: () => api.trainPasses() });
 
   return (
     <div className="space-y-8">

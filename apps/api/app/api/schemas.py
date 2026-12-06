@@ -1,7 +1,12 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
+
+from app.models.enums import ProcessingStatus
+
+DataOrigin = Literal["mock", "live"]
 
 
 class ORM(BaseModel):
@@ -12,12 +17,12 @@ class SystemInfo(BaseModel):
     app: str
     version: str
     env: str
-    data_origin: str
-    adapters: dict[str, str]
+    data_origin: DataOrigin
+    adapters: dict[str, DataOrigin]
 
 
 class HealthOut(BaseModel):
-    status: str
+    status: Literal["ok", "degraded"]
     database: str
 
 
@@ -33,7 +38,7 @@ class MvisSiteOut(ORM):
     division_code: str
     section: str | None
     health_status: str
-    data_origin: str
+    data_origin: DataOrigin
 
 
 class TrainPassOut(ORM):
@@ -47,5 +52,5 @@ class TrainPassOut(ORM):
     axle_count: int | None
     vehicle_count: int | None
     severity: int
-    status: str
-    data_origin: str
+    status: ProcessingStatus
+    data_origin: DataOrigin
