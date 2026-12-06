@@ -60,3 +60,9 @@ class UserRole(StrEnum):
     sr_dme = "SR_DME"
     ml_reviewer = "ML_REVIEWER"
     admin = "ADMIN"
+
+
+class UploadStatus(StrEnum):
+    pending = "pending"
+    verified = "verified"
+    failed = "failed"

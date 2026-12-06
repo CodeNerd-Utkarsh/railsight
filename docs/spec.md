@@ -249,8 +249,8 @@ Base path `/api/v1`. OpenAPI at `/docs`. ✅ = implemented.
 | `GET /system/info` ✅ | Version, env, data origin, adapters | FR-ADM-01 |
 | `GET /zones` ✅, `GET /sites` ✅ | Master data | — |
 | `GET /train-passes` ✅ | Recent passes | FR-UI-03 |
-| `POST /ingest/train-passes` | Manifest → presigned uploads | FR-ING-01..03 |
-| `POST /ingest/train-passes/{id}/complete` | Verify checksums, enqueue jobs | FR-ING-04..05 |
+| `POST /ingest/train-passes` ✅ | Manifest → presigned uploads | FR-ING-01..03 |
+| `POST /ingest/train-passes/{id}/complete` ✅ | Verify checksums, enqueue jobs | FR-ING-04..05 |
 | `GET /train-passes/{id}` | Pass + vehicle passes (rake strip) | FR-UI-04 |
 | `GET /vehicle-passes/{id}` | Images (presigned GET), findings, reviews | FR-UI-05 |
 | `POST /findings/{id}/reviews` | Add a review verdict | FR-REV-01..03 |

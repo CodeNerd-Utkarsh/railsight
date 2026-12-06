@@ -12,6 +12,7 @@ from app.models.enums import (
     ReviewStatus,
     ReviewVerdict,
     Severity,
+    UploadStatus,
 )
 
 
@@ -37,6 +38,7 @@ class TrainPass(Base, TimestampMixin):
         enum_column(ProcessingStatus), default=ProcessingStatus.receiving
     )
     manifest: Mapped[dict] = mapped_column(JSONType, default=dict)
+    completed_upload_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     data_origin: Mapped[str] = mapped_column(String(10), default="mock")
 
     vehicle_passes: Mapped[list["VehiclePass"]] = relationship(back_populates="train_pass")
@@ -78,8 +80,14 @@ class CapturedImage(Base, TimestampMixin):
     view: Mapped[ImageView] = mapped_column(enum_column(ImageView, 10))
     bogie: Mapped[int | None] = mapped_column(Integer)
     axle: Mapped[int | None] = mapped_column(Integer)
-    storage_uri: Mapped[str] = mapped_column(String(500))
+    file_name: Mapped[str] = mapped_column(String(120))
+    content_type: Mapped[str] = mapped_column(String(40), default="image/png")
+    storage_uri: Mapped[str] = mapped_column(String(500), unique=True)
     sha256: Mapped[str] = mapped_column(String(64))
+    upload_status: Mapped[UploadStatus] = mapped_column(
+        enum_column(UploadStatus, 10), default=UploadStatus.pending
+    )
+    failure_reason: Mapped[str | None] = mapped_column(String(200))
     width: Mapped[int | None] = mapped_column(Integer)
     height: Mapped[int | None] = mapped_column(Integer)
     quality_score: Mapped[float | None] = mapped_column(Float)
