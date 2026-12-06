@@ -11,6 +11,8 @@ dependencies = [
   "asyncpg>=0.29",
   "alembic>=1.13",
   "boto3>=1.44.19",
+  "arq>=0.28.0",
+  "jsonschema>=4.23",
 ]
 
 [dependency-groups]

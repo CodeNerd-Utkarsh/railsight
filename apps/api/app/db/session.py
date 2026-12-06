@@ -1,10 +1,14 @@
 from collections.abc import AsyncIterator
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
-engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)
+_settings = get_settings()
+# Tests run each case in its own event loop, so they must not share pooled connections.
+_pool = {"poolclass": NullPool} if _settings.env == "test" else {"pool_pre_ping": True}
+engine = create_async_engine(_settings.database_url, **_pool)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 
