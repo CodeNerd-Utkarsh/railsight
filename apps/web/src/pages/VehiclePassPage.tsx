@@ -1,13 +1,23 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { FindingsPanel, type Lang } from "../components/FindingsPanel";
-import { ImageViewer } from "../components/ImageViewer";
+import { type Bbox, ImageViewer } from "../components/ImageViewer";
+import { MissedDefectForm } from "../components/MissedDefectForm";
+import { ReviewActions } from "../components/ReviewActions";
 import { ID_FLAG } from "../components/RakeStrip";
 import { SeverityBadge } from "../components/SeverityBadge";
-import { ApiError, api, type CapturedImage, type Finding } from "../lib/api";
+import {
+  ApiError,
+  api,
+  type CapturedImage,
+  type Finding,
+  type MissedFindingIn,
+  type ReviewIn,
+} from "../lib/api";
 import { OVERLAY_COLOUR } from "../lib/severity";
+import { useActingUser } from "../lib/useActingUser";
 
 export function VehiclePassPage() {
   const { id = "" } = useParams();
@@ -20,10 +30,32 @@ function VehiclePass({ id }: { id: string }) {
   const [findingId, setFindingId] = useState<string>();
   const [lang, setLang] = useState<Lang>("en");
   const [showOverlays, setShowOverlays] = useState(true);
+  const [drawing, setDrawing] = useState(false);
+  const [draft, setDraft] = useState<Bbox | null>(null);
+  const [userId] = useActingUser();
+  const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({
     queryKey: ["vehicle-pass", id],
     queryFn: () => api.vehiclePass(id),
     refetchInterval: (q) => (q.state.data?.inspected_at ? false : 2000),
+  });
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ["vehicle-pass", id] });
+    void qc.invalidateQueries({ queryKey: ["train-pass"] });
+    void qc.invalidateQueries({ queryKey: ["train-passes"] });
+  };
+  const review = useMutation({
+    mutationFn: (a: { findingId: string; body: ReviewIn }) => api.reviewFinding(a.findingId, a.body),
+    onSuccess: refresh,
+  });
+  const addMissed = useMutation({
+    mutationFn: (body: MissedFindingIn) => api.addMissedFinding(id, body),
+    onSuccess: (res) => {
+      setDrawing(false);
+      setDraft(null);
+      setFindingId(res.finding_id);
+      refresh();
+    },
   });
 
   const findingsByImage = useMemo(() => {
@@ -112,10 +144,24 @@ function VehiclePass({ id }: { id: string }) {
                 onClick={() => {
                   setCameraId(img.camera_id);
                   setFindingId(undefined);
+                  setDrawing(false);
+                  setDraft(null);
                 }}
               />
             ))}
-            <label className="ml-auto flex items-center gap-2 text-sm text-slate-600">
+            <button
+              type="button"
+              disabled={!current?.url || !userId}
+              title={userId ? "" : "Choose who you are acting as first"}
+              onClick={() => {
+                setDrawing((d) => !d);
+                setDraft(null);
+              }}
+              className={`ml-auto rounded-md px-2.5 py-1 text-sm font-medium disabled:opacity-40 ${drawing ? "bg-sky-700 text-white" : "border border-sky-700 text-sky-700 hover:bg-sky-50"}`}
+            >
+              {drawing ? "Cancel drawing" : "+ Add missed defect"}
+            </button>
+            <label className="flex items-center gap-2 text-sm text-slate-600">
               <input
                 type="checkbox"
                 checked={showOverlays}
@@ -133,11 +179,24 @@ function VehiclePass({ id }: { id: string }) {
               selectedId={findingId}
               showOverlays={showOverlays}
               onSelect={setFindingId}
+              drawing={drawing}
+              onDrawn={setDraft}
             />
           ) : (
             <div className="grid h-[480px] place-items-center rounded-lg bg-slate-200 text-slate-600">
               No image: {current?.failure_reason ?? "not uploaded"}
             </div>
+          )}
+          {drawing && draft && current && (
+            <MissedDefectForm
+              busy={addMissed.isPending}
+              error={addMissed.error?.message}
+              onCancel={() => {
+                setDrawing(false);
+                setDraft(null);
+              }}
+              onSubmit={(f) => addMissed.mutate({ ...f, image_id: current.id, geometry: draft })}
+            />
           )}
         </section>
 
@@ -148,6 +207,17 @@ function VehiclePass({ id }: { id: string }) {
           onLang={setLang}
           selectedId={findingId}
           onSelect={selectFinding}
+          renderSelected={(f) => (
+            <ReviewActions
+              // Remount after each new review so the remarks box starts empty again.
+              key={`${f.id}:${f.reviews.length}`}
+              finding={f}
+              canReview={!!userId}
+              busy={review.isPending}
+              error={review.variables?.findingId === f.id ? review.error?.message : undefined}
+              onReview={(body) => review.mutate({ findingId: f.id, body })}
+            />
+          )}
         />
       </div>
     </div>

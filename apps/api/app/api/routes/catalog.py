@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.schemas import MvisSiteOut, TrainPassOut, ZoneOut
+from app.api.schemas import MvisSiteOut, TrainPassOut, UserOut, ZoneOut
 from app.db.session import get_session
-from app.models import MvisSite, TrainPass, Zone
+from app.models import AppUser, MvisSite, TrainPass, Zone
 
 router = APIRouter(tags=["catalog"])
 
@@ -25,3 +25,9 @@ async def list_train_passes(
 ):
     stmt = select(TrainPass).order_by(TrainPass.started_at.desc()).limit(limit)
     return (await session.scalars(stmt)).all()
+
+
+@router.get("/users", response_model=list[UserOut])
+async def list_users(session: AsyncSession = Depends(get_session)):
+    """Phase 0: the people the UI can act as. Replaced by login in #14."""
+    return (await session.scalars(select(AppUser).order_by(AppUser.full_name))).all()

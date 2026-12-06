@@ -53,7 +53,7 @@ RailSight is the **server and UI** for a wayside AI visual inspection system for
 | **ML / quality reviewer** | Audit verdicts, curate data | Read all; label data |
 | **Admin** | Sites, users, rules, adapters | Everything |
 
-Phase 0 has no login (all endpoints open, local only). Authentication and RBAC arrive in Phase 1 (`FR-ADM-02`).
+Phase 0 has no login (all endpoints open, local only). Write actions identify the reviewer with an `X-User-Id` header, a seeded mock user picked in the UI ("Acting as", from `GET /users`). Authentication and RBAC arrive in Phase 1 (`FR-ADM-02`, #14) and replace that header.
 
 ---
 
@@ -253,8 +253,8 @@ Base path `/api/v1`. OpenAPI at `/docs`. ✅ = implemented.
 | `POST /ingest/train-passes/{id}/complete` ✅ | Verify checksums, enqueue jobs | FR-ING-04..05 |
 | `GET /train-passes/{id}` ✅ | Pass + vehicle passes (rake strip) | FR-UI-04 |
 | `GET /vehicle-passes/{id}` ✅ | Images (presigned GET), findings, reviews | FR-UI-05 |
-| `POST /findings/{id}/reviews` | Add a review verdict | FR-REV-01..03 |
-| `POST /vehicle-passes/{id}/findings` | Human-added missed defect | FR-REV-01 |
+| `POST /findings/{id}/reviews` ✅ | Add a review verdict | FR-REV-01..03 |
+| `POST /vehicle-passes/{id}/findings` ✅ | Human-added missed defect | FR-REV-01 |
 | `GET /vehicles/{vehicle_no}/passes` | Vehicle history | FR-VEH-04 |
 | `GET /review-queue` | Ordered queue | FR-REV-04 |
 | `GET /alerts`, `POST /alerts/{id}/ack` | Alerts | FR-ALR-01..02 |

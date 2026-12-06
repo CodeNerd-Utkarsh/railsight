@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.enums import ProcessingStatus
 
@@ -98,10 +98,21 @@ class ImageOut(BaseModel):
     url: str | None  # presigned GET; None when the upload never verified
 
 
+class UserOut(ORM):
+    id: UUID
+    full_name: str
+    designation: str
+    role: str
+    division_code: str | None
+    depot: str | None
+
+
 class ReviewOut(ORM):
     id: UUID
     reviewer_id: UUID
+    reviewer_name: str
     verdict: str
+    old_severity: int | None
     new_severity: int | None
     remarks: str | None
     created_at: datetime
@@ -147,3 +158,34 @@ class VehiclePassDetailOut(BaseModel):
     findings: list[FindingOut]
     previous: VehicleNeighbourOut | None
     next: VehicleNeighbourOut | None
+
+
+class ReviewIn(BaseModel):
+    verdict: Literal["confirmed", "severity_changed", "false_positive"]
+    new_severity: int | None = Field(None, ge=2, le=4)
+    remarks: str | None = Field(None, max_length=2000)
+
+
+class BboxIn(BaseModel):
+    type: Literal["bbox"] = "bbox"
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    w: float = Field(gt=0, le=1)
+    h: float = Field(gt=0, le=1)
+
+
+class MissedFindingIn(BaseModel):
+    image_id: UUID
+    component: str = Field(min_length=1, max_length=40)
+    defect_type: str = Field(min_length=1, max_length=60)
+    severity: int = Field(ge=2, le=4)
+    geometry: BboxIn
+    remarks: str | None = Field(None, max_length=2000)
+
+
+class ReviewResultOut(BaseModel):
+    finding_id: UUID
+    final_severity: int | None
+    vehicle_severity: int
+    vehicle_review_status: str
+    train_severity: int
